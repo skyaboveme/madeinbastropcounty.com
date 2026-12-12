@@ -1,0 +1,504 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CountyMap from "../../components/CountyMap.astro";
+import MakerCard from "../../components/MakerCard.astro";
+import { MAKERS, getCategory, type Maker } from "../../data/makers";
+
+export function getStaticPaths() {
+	return MAKERS.map((maker) => ({
+		params: { slug: maker.slug },
+		props: { maker },
+	}));
+}
+
+interface Props {
+	maker: Maker;
+}
+
+const { maker } = Astro.props;
+const cat = getCategory(maker.category);
+const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+	`${maker.name} ${maker.address}`
+)}`;
+
+const related = MAKERS.filter(
+	(m) => m.slug !== maker.slug && (m.town === maker.town || m.category === maker.category)
+).slice(0, 3);
+---
+
+<BaseLayout
+	title={`${maker.name} (${maker.town}, TX)`}
+	description={`${maker.tagline} Located in ${maker.town}, Bastrop County, Texas.`}
+	ogImage={maker.image}
+	canonicalPath={`/makers/${maker.slug}`}
+>
+	<!-- BREADCRUMB -->
+	<div class="breadcrumb-bar">
+		<div class="container breadcrumb-inner">
+			<a href="/">Home</a>
+			<span>/</span>
+			<a href={`/?category=${cat.slug}#directory`}>{cat.shortName}</a>
+			<span>/</span>
+			<a href={`/?town=${encodeURIComponent(maker.town)}#directory`}>{maker.town}, TX</a>
+			<span>/</span>
+			<strong>{maker.name}</strong>
+		</div>
+	</div>
+
+	<!-- DETAIL HERO -->
+	<section class="detail-hero">
+		<div class="container">
+			<div class="detail-hero-card">
+				<div class="detail-hero-media">
+					<img src={maker.image} alt={maker.imageAlt} width="1200" height="675" />
+					<div class="detail-hero-scrim"></div>
+					<img
+						src="/images/stamp-logo.jpg"
+						alt="Made in Bastrop County Certified Seal"
+						class="detail-stamp stamp-badge-circle"
+						width="116"
+						height="116"
+					/>
+				</div>
+
+				<div class="detail-hero-content">
+					<div class="detail-badges">
+						<span class="badge-cat" style={`background:${cat.color}`}>{cat.name}</span>
+						<span class="pill">📍 {maker.town}, Bastrop County, TX</span>
+						{maker.founded && <span class="pill">★ {maker.founded}</span>}
+					</div>
+					<h1>{maker.name}</h1>
+					<p class="detail-tagline">{maker.tagline}</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- MAIN TWO-COLUMN CONTENT -->
+	<section class="section detail-body-section">
+		<div class="container detail-grid">
+			<div class="detail-main">
+				<div class="content-block">
+					<span class="eyebrow">Made in Bastrop County</span>
+					<h2>What's Made &amp; Offered Here</h2>
+					<ul class="product-checklist">
+						{maker.products.map((item) => (
+							<li>
+								<span class="check-mark" style={`background:${cat.color}`}>✓</span>
+								<span>{item}</span>
+							</li>
+						))}
+					</ul>
+				</div>
+
+				<div class="content-block">
+					<span class="eyebrow">Local Story</span>
+					<h2>About {maker.name}</h2>
+					<div class="story-prose">
+						{maker.story.map((paragraph) => (
+							<p>{paragraph}</p>
+						))}
+					</div>
+				</div>
+
+				<div class="highlights-box">
+					<h3>Why It Matters to Bastrop County</h3>
+					<ul>
+						{maker.highlights.map((h) => (
+							<li>{h}</li>
+						))}
+					</ul>
+				</div>
+			</div>
+
+			<aside class="detail-sidebar">
+				<div class="info-card">
+					<h3>Location &amp; Visiting Details</h3>
+
+					<dl class="info-list">
+						<div>
+							<dt>Community</dt>
+							<dd>{maker.town}, Bastrop County, Texas</dd>
+						</div>
+						<div>
+							<dt>Address</dt>
+							<dd>{maker.address}</dd>
+						</div>
+						<div>
+							<dt>Visiting Notes</dt>
+							<dd>{maker.visiting}</dd>
+						</div>
+						<div>
+							<dt>Coordinates</dt>
+							<dd class="mono-coords">{maker.lat.toFixed(4)}° N, {Math.abs(maker.lng).toFixed(4)}° W</dd>
+						</div>
+					</dl>
+
+					<div class="info-actions">
+						{maker.website && (
+							<a
+								href={maker.website}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="btn btn-primary"
+							>
+								Visit Official Website ↗
+							</a>
+						)}
+						<a
+							href={googleMapsUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn btn-outline"
+						>
+							Get Directions in Maps ↗
+						</a>
+					</div>
+				</div>
+
+				<div class="mini-map-card">
+					<div class="mini-map-header">
+						<span>Pinpoint Location in {maker.town}</span>
+						<a href="/map">Full County Map →</a>
+					</div>
+					<CountyMap
+						makers={[maker]}
+						mapId={`maker-map-${maker.slug}`}
+						height="320px"
+						showControls={false}
+						initialCenter={[maker.lat, maker.lng]}
+						initialZoom={13}
+						singleMakerMode={true}
+						fullScreenLink={false}
+					/>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<!-- RELATED MAKERS -->
+	{related.length > 0 && (
+		<section class="section section-alt">
+			<div class="container">
+				<div class="section-head">
+					<div>
+						<span class="eyebrow">Keep Exploring Bastrop County</span>
+						<h2>More Made Nearby &amp; Related</h2>
+					</div>
+					<a href="/#directory" class="btn btn-outline">← Back to Full Directory</a>
+				</div>
+				<div class="related-grid">
+					{related.map((m) => (
+						<MakerCard maker={m} showLocateBtn={false} />
+					))}
+				</div>
+			</div>
+		</section>
+	)}
+</BaseLayout>
+
+<style>
+	.breadcrumb-bar {
+		background: var(--bg-deep);
+		border-bottom: 1px solid var(--border);
+		padding-block: 0.75rem;
+		font-size: 0.84rem;
+		color: var(--muted);
+	}
+
+	.breadcrumb-inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.breadcrumb-inner a {
+		text-decoration: none;
+		font-weight: 600;
+	}
+
+	.breadcrumb-inner a:hover {
+		color: var(--rust);
+		text-decoration: underline;
+	}
+
+	.breadcrumb-inner strong {
+		color: var(--ink);
+	}
+
+	.detail-hero {
+		padding-top: 2rem;
+	}
+
+	.detail-hero-card {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 1.5rem;
+		overflow: hidden;
+		box-shadow: var(--shadow-md);
+	}
+
+	.detail-hero-media {
+		position: relative;
+		aspect-ratio: 21 / 9;
+		min-height: 260px;
+		max-height: 460px;
+		overflow: hidden;
+		background: var(--pine);
+	}
+
+	.detail-hero-media > img:first-child {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.detail-hero-scrim {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to top, rgba(24, 37, 30, 0.55), transparent 55%);
+	}
+
+	.detail-stamp {
+		position: absolute;
+		bottom: 1.25rem;
+		right: 1.25rem;
+		width: 112px;
+		height: 112px;
+		transform: rotate(6deg);
+	}
+
+	.detail-hero-content {
+		padding: 2rem 2.25rem 2.25rem;
+	}
+
+	.detail-badges {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.55rem;
+		margin-bottom: 1rem;
+	}
+
+	.detail-hero-content h1 {
+		font-size: clamp(2rem, 4vw, 3.1rem);
+		margin-bottom: 0.65rem;
+	}
+
+	.detail-tagline {
+		margin: 0;
+		font-size: 1.18rem;
+		color: var(--muted);
+		max-width: 62ch;
+	}
+
+	.detail-body-section {
+		padding-top: 2.75rem;
+	}
+
+	.detail-grid {
+		display: grid;
+		grid-template-columns: 1.35fr 0.9fr;
+		gap: 2.5rem;
+		align-items: start;
+	}
+
+	.detail-main {
+		display: flex;
+		flex-direction: column;
+		gap: 2.25rem;
+	}
+
+	.content-block h2 {
+		font-size: 1.75rem;
+		margin: 0.4rem 0 1.1rem;
+	}
+
+	.product-checklist {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.75rem;
+	}
+
+	.product-checklist li {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.8rem 1rem;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+		font-weight: 600;
+		font-size: 0.94rem;
+		color: var(--ink);
+	}
+
+	.check-mark {
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 999px;
+		color: #fff;
+		font-size: 0.78rem;
+		font-weight: 700;
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+	}
+
+	.story-prose p {
+		font-size: 1.06rem;
+		line-height: 1.75;
+		color: var(--ink-soft);
+		margin: 0 0 1.15rem;
+	}
+
+	.highlights-box {
+		background: linear-gradient(135deg, #f3ede2 0%, #faf6f0 100%);
+		border: 1px solid var(--border-strong);
+		border-left: 4px solid var(--rust);
+		border-radius: var(--radius-md);
+		padding: 1.5rem 1.75rem;
+	}
+
+	.highlights-box h3 {
+		font-size: 1.25rem;
+		margin-bottom: 0.85rem;
+	}
+
+	.highlights-box ul {
+		margin: 0;
+		padding-left: 1.25rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+		color: var(--ink-soft);
+	}
+
+	.detail-sidebar {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		position: sticky;
+		top: 6rem;
+	}
+
+	.info-card {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		padding: 1.5rem;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.info-card h3 {
+		font-size: 1.25rem;
+		margin-bottom: 1.1rem;
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.info-list {
+		margin: 0 0 1.35rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+	}
+
+	.info-list dt {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--rust);
+		font-weight: 600;
+		margin-bottom: 0.2rem;
+	}
+
+	.info-list dd {
+		margin: 0;
+		font-size: 0.94rem;
+		color: var(--ink-soft);
+	}
+
+	.mono-coords {
+		font-family: var(--font-mono);
+		font-size: 0.84rem !important;
+	}
+
+	.info-actions {
+		display: flex;
+		flex-direction: column;
+		gap: 0.65rem;
+	}
+
+	.mini-map-card {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.mini-map-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.85rem 1.15rem;
+		background: #fdfbf8;
+		border-bottom: 1px solid var(--border);
+		font-size: 0.84rem;
+		font-weight: 700;
+	}
+
+	.mini-map-header a {
+		color: var(--rust);
+		text-decoration: none;
+		font-size: 0.8rem;
+	}
+
+	.mini-map-card :global(.county-map-shell) {
+		border: none;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.related-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	@media (max-width: 960px) {
+		.detail-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.detail-sidebar {
+			position: static;
+		}
+
+		.related-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.product-checklist,
+		.related-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.detail-hero-content {
+			padding: 1.4rem;
+		}
+
+		.detail-stamp {
+			width: 82px;
+			height: 82px;
+		}
+	}
+</style>

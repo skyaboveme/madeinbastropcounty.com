@@ -1,131 +1,1048 @@
 ---
-const title = "Made in Bastrop County";
-const description =
-	"Celebrating makers, growers, artisans, and local businesses across Bastrop County, Texas.";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CountyMap from "../components/CountyMap.astro";
+import MakerCard from "../components/MakerCard.astro";
+import { CATEGORIES, MAKERS, TOWNS, getMakersByCategory, getMakersByTown } from "../data/makers";
+
+const featuredMakers = MAKERS.filter((m) => m.featured);
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-		<meta name="description" content={description} />
-		<link rel="canonical" href="https://madeinbastropcounty.com/" />
-		<style>
-			:root {
-				color-scheme: light;
-				--bg: #faf6f0;
-				--surface: #ffffff;
-				--ink: #1f2421;
-				--muted: #56615b;
-				--accent: #9b4d2b;
-				--pine: #2f4f3e;
-				--border: #e5dccf;
-			}
+<BaseLayout title="Made in Bastrop County" activeNav="home" canonicalPath="/">
+	<!-- HERO -->
+	<section class="hero">
+		<div class="hero-bg">
+			<img
+				src="/images/hero-workbench.jpg"
+				alt="Handcrafted goods, raw Bastrop County honey, pecans, sourdough, leatherwork, and Elgin clay bricks under the Lost Pines"
+				width="1600"
+				height="900"
+			/>
+			<div class="hero-scrim"></div>
+		</div>
 
-			* {
-				box-sizing: border-box;
-			}
+		<div class="container hero-grid">
+			<div class="hero-copy">
+				<span class="hero-kicker">★ Official County Maker Directory • Texas Est. 1832</span>
+				<h1>Handcrafted, Grown &amp; Engineered in Bastrop County.</h1>
+				<p class="hero-lead">
+					From 1882 Elgin smoked sausage and Texas State Capitol brick to raw wildflower honey,
+					Main Street bourbon, custom cowboy boots, film soundstages, and Starlink terminals—explore
+					everything proudly made right here in the Lost Pines.
+				</p>
 
-			body {
-				margin: 0;
-				min-height: 100vh;
-				display: grid;
-				place-items: center;
-				padding: 2rem;
-				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-				background: radial-gradient(circle at top, #fffdf9 0%, var(--bg) 70%);
-				color: var(--ink);
-			}
+				<div class="hero-actions">
+					<a href="#county-map" class="btn btn-primary">🗺 Explore the County Map</a>
+					<a href="#directory" class="btn btn-ghost-light">Browse All {MAKERS.length} Makers ↓</a>
+				</div>
 
-			main {
-				width: 100%;
-				max-width: 44rem;
-				background: var(--surface);
-				border: 1px solid var(--border);
-				border-radius: 1.25rem;
-				padding: 3rem 2.5rem;
-				box-shadow: 0 20px 50px rgba(31, 36, 33, 0.06);
-			}
-
-			.badge {
-				display: inline-block;
-				font-size: 0.8rem;
-				font-weight: 600;
-				letter-spacing: 0.08em;
-				text-transform: uppercase;
-				color: var(--pine);
-				background: #edf3ef;
-				padding: 0.35rem 0.75rem;
-				border-radius: 999px;
-				margin-bottom: 1.25rem;
-			}
-
-			h1 {
-				margin: 0 0 1rem;
-				font-size: clamp(2rem, 4vw, 3rem);
-				line-height: 1.1;
-				letter-spacing: -0.02em;
-			}
-
-			p {
-				margin: 0 0 1.25rem;
-				font-size: 1.1rem;
-				line-height: 1.65;
-				color: var(--muted);
-			}
-
-			.towns {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.5rem;
-				margin-top: 1.75rem;
-				padding-top: 1.5rem;
-				border-top: 1px solid var(--border);
-			}
-
-			.town {
-				font-size: 0.875rem;
-				color: var(--ink);
-				background: var(--bg);
-				border: 1px solid var(--border);
-				padding: 0.35rem 0.75rem;
-				border-radius: 0.5rem;
-			}
-
-			footer {
-				margin-top: 1.75rem;
-				font-size: 0.875rem;
-				color: var(--accent);
-				font-weight: 500;
-			}
-		</style>
-	</head>
-	<body>
-		<main>
-			<span class="badge">Bastrop County, Texas</span>
-			<h1>{title}</h1>
-			<p>{description}</p>
-			<p>
-				Our new home at <strong>madeinbastropcounty.com</strong> is live on Cloudflare Workers and
-				currently under construction. Check back soon as we showcase local makers, farms,
-				workshops, and small businesses from across the Lost Pines.
-			</p>
-			<div class="towns" aria-label="Communities across Bastrop County">
-				<span class="town">Bastrop</span>
-				<span class="town">Elgin</span>
-				<span class="town">Smithville</span>
-				<span class="town">Cedar Creek</span>
-				<span class="town">Paige</span>
-				<span class="town">Red Rock</span>
-				<span class="town">Rosanky</span>
-				<span class="town">McDade</span>
+				<div class="hero-stats" aria-label="Directory Highlights">
+					<div class="stat">
+						<strong>{MAKERS.length}</strong>
+						<span>Verified Makers &amp; Services</span>
+					</div>
+					<div class="stat">
+						<strong>{TOWNS.length}</strong>
+						<span>Bastrop County Towns</span>
+					</div>
+					<div class="stat">
+						<strong>{CATEGORIES.length}</strong>
+						<span>Local Industries</span>
+					</div>
+					<div class="stat">
+						<strong>1832</strong>
+						<span>Heritage Roots</span>
+					</div>
+				</div>
 			</div>
-			<footer>madeinbastropcounty.com</footer>
-		</main>
-	</body>
-</html>
+
+			<div class="hero-stamp-col">
+				<div class="hero-stamp-card">
+					<img
+						src="/images/stamp-logo.jpg"
+						alt="Made in Bastrop County Texas Est. 1832 Stamp Seal Logo"
+						class="hero-stamp-img"
+						width="320"
+						height="320"
+					/>
+					<p class="hero-stamp-caption">
+						Bastrop • Elgin • Smithville • Cedar Creek • McDade • Red Rock
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- BIG INTERACTIVE COUNTY MAP -->
+	<section class="section map-section" id="county-map">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<span class="eyebrow">Interactive Bastrop County Atlas</span>
+					<h2>Big County Map — Every Maker &amp; Location</h2>
+					<p class="section-lead">
+						Click any color-coded pin to see photos, what's made on-site, street addresses, and
+						directions. Filter by category or jump straight to Bastrop, Elgin, Smithville, Cedar
+						Creek, McDade, or Red Rock.
+					</p>
+				</div>
+				<a href="/map" class="btn btn-pine">⤢ Open Full-Screen Map Explorer</a>
+			</div>
+
+			<CountyMap makers={MAKERS} height="620px" showControls={true} fullScreenLink={true} />
+		</div>
+	</section>
+
+	<!-- VISUAL CATEGORY SHOWCASE -->
+	<section class="section section-alt" id="categories">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<span class="eyebrow">Seven Pillars of Local Craft &amp; Industry</span>
+					<h2>What's Made in Bastrop County</h2>
+					<p class="section-lead">
+						Select a category to filter both the directory and county map—spanning five generations
+						of Texas smokehouses, clay kilns, family farms, creative studios, and space-age
+						manufacturing.
+					</p>
+				</div>
+			</div>
+
+			<div class="category-grid">
+				{CATEGORIES.map((cat) => {
+					const count = getMakersByCategory(cat.slug).length;
+					return (
+						<button
+							type="button"
+							class="cat-showcase-card"
+							data-jump-category={cat.slug}
+						>
+							<div class="cat-showcase-media">
+								<img src={cat.image} alt={cat.imageAlt} loading="lazy" width="600" height="360" />
+								<div class="cat-showcase-overlay"></div>
+								<span class="cat-count-badge" style={`background:${cat.color}`}>
+									{count} {count === 1 ? "Maker" : "Makers"}
+								</span>
+							</div>
+							<div class="cat-showcase-body">
+								<h3>{cat.name}</h3>
+								<p>{cat.description}</p>
+								<span class="cat-explore-cta" style={`color:${cat.color}`}>
+									Filter {cat.shortName} →
+								</span>
+							</div>
+						</button>
+					);
+				})}
+			</div>
+		</div>
+	</section>
+
+	<!-- FEATURED SPOTLIGHTS -->
+	<section class="section">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<span class="eyebrow">County Icons &amp; Flagships</span>
+					<h2>Featured Makers Across the Lost Pines</h2>
+					<p class="section-lead">
+						A snapshot of the legendary smokehouses, distillers, orchards, brickworks, art centers,
+						and high-tech plants putting Bastrop County on the map.
+					</p>
+				</div>
+			</div>
+
+			<div class="cards-grid">
+				{featuredMakers.map((maker) => (
+					<MakerCard maker={maker} showLocateBtn={true} />
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- FULL FILTERABLE & SEARCHABLE DIRECTORY -->
+	<section class="section section-alt" id="directory">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<span class="eyebrow">Complete Local Catalog</span>
+					<h2>Explore All {MAKERS.length} Products &amp; Services</h2>
+					<p class="section-lead">
+						Search by product, business name, or town—then open any full profile for stories,
+						highlights, visiting notes, and an interactive location map.
+					</p>
+				</div>
+			</div>
+
+			<div class="directory-controls">
+				<div class="search-wrap">
+					<label for="dir-search" class="sr-only">Search Bastrop County makers and products</label>
+					<span class="search-icon" aria-hidden="true">🔍</span>
+					<input
+						type="search"
+						id="dir-search"
+						class="dir-search-input"
+						placeholder="Search sausage, pecans, bourbon, honey, bricks, Starlink, pottery, Smithville..."
+					/>
+				</div>
+
+				<div class="filter-group-row">
+					<div class="filter-pills" role="group" aria-label="Filter directory by category">
+						<button type="button" class="filter-chip is-active" data-dir-cat="all">
+							All Categories ({MAKERS.length})
+						</button>
+						{CATEGORIES.map((cat) => (
+							<button type="button" class="filter-chip" data-dir-cat={cat.slug}>
+								<span class="cat-dot" style={`background:${cat.color}`}></span>
+								{cat.shortName} ({getMakersByCategory(cat.slug).length})
+							</button>
+						))}
+					</div>
+				</div>
+
+				<div class="filter-group-row filter-town-row">
+					<div class="filter-pills" role="group" aria-label="Filter directory by town">
+						<span class="filter-label">Town:</span>
+						<button type="button" class="town-chip is-active" data-dir-town="all">
+							All Towns
+						</button>
+						{TOWNS.map((t) => (
+							<button type="button" class="town-chip" data-dir-town={t.name}>
+								{t.name} ({getMakersByTown(t.name).length})
+							</button>
+						))}
+					</div>
+
+					<div class="dir-status-bar">
+						<span id="dir-result-count">Showing {MAKERS.length} of {MAKERS.length} makers</span>
+						<button type="button" id="dir-clear-btn" class="clear-btn" hidden>
+							Clear Filters
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="cards-grid" id="directory-grid">
+				{MAKERS.map((maker) => (
+					<MakerCard maker={maker} showLocateBtn={true} />
+				))}
+			</div>
+
+			<div id="dir-empty-state" class="empty-state" hidden>
+				<h3>No matching Bastrop County makers found</h3>
+				<p>Try clearing a filter or searching for a broader product like "honey", "sausage", or "art".</p>
+				<button type="button" id="empty-reset-btn" class="btn btn-primary">
+					Reset All Filters
+				</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- BASTROP COUNTY TOWNS GUIDE -->
+	<section class="section" id="towns">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<span class="eyebrow">County-Wide Communities</span>
+					<h2>Six Communities, One Proud County</h2>
+					<p class="section-lead">
+						Every town in Bastrop County contributes its own distinct craft—from river-bottom
+						orchards and historic railroad arts districts to legendary clay kilns.
+					</p>
+				</div>
+			</div>
+
+			<div class="towns-grid">
+				{TOWNS.map((town) => {
+					const count = getMakersByTown(town.name).length;
+					return (
+						<article class="town-card">
+							<div class="town-card-media">
+								<img src={town.image} alt={`${town.name}, Bastrop County, Texas`} loading="lazy" width="600" height="340" />
+								<span class="town-count-pill">{count} {count === 1 ? "Listing" : "Listings"}</span>
+							</div>
+							<div class="town-card-body">
+								<div class="town-tagline">{town.tagline}</div>
+								<h3>{town.name}, Texas</h3>
+								<p>{town.description}</p>
+								<div class="town-tags">
+									{town.knownFor.map((item) => (
+										<span class="maker-product-tag">{item}</span>
+									))}
+								</div>
+								<div class="town-card-actions">
+									<button type="button" class="card-action-link btn-link-reset" data-jump-town={town.name}>
+										Browse {town.name} Makers →
+									</button>
+								</div>
+							</div>
+						</article>
+					);
+				})}
+			</div>
+		</div>
+	</section>
+
+	<!-- OFFICIAL STAMP & SUBMIT CTA -->
+	<section class="section stamp-cta-section">
+		<div class="container">
+			<div class="stamp-cta-box">
+				<div class="stamp-cta-seal">
+					<img
+						src="/images/stamp-logo.jpg"
+						alt="Made in Bastrop County Texas Official Stamp Logo"
+						class="stamp-logo-blend"
+						width="220"
+						height="220"
+						loading="lazy"
+					/>
+				</div>
+				<div class="stamp-cta-copy">
+					<span class="eyebrow">Grow the County Directory</span>
+					<h2>Make, Grow, or Build Something in Bastrop County?</h2>
+					<p>
+						Whether you run a family ranch in Paige, bake sourdough in Rosanky, weld custom ranch
+						gates in Cedar Creek, throw pottery in Smithville, or manufacture hardware in Elgin or
+						Bastrop—we want your business on the map.
+					</p>
+					<div class="stamp-cta-buttons">
+						<a href="/submit" class="btn btn-primary">+ Submit Your Business or Product</a>
+						<a href="/map" class="btn btn-outline">Explore Full-Screen Map</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	/* HERO */
+	.hero {
+		position: relative;
+		overflow: hidden;
+		padding-block: 4.5rem 5rem;
+		color: #faf6f0;
+		background: #17241c;
+	}
+
+	.hero-bg {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+	}
+
+	.hero-bg img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 45%;
+	}
+
+	.hero-scrim {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			105deg,
+			rgba(18, 30, 23, 0.9) 0%,
+			rgba(23, 39, 30, 0.78) 52%,
+			rgba(23, 39, 30, 0.52) 100%
+		);
+	}
+
+	.hero-grid {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: 1.35fr 0.75fr;
+		align-items: center;
+		gap: 3rem;
+	}
+
+	.hero-kicker {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: #f4d3a1;
+		background: rgba(155, 63, 34, 0.35);
+		border: 1px solid rgba(244, 211, 161, 0.35);
+		padding: 0.38rem 0.85rem;
+		border-radius: 999px;
+		margin-bottom: 1.2rem;
+	}
+
+	.hero h1 {
+		color: #fffdf9;
+		font-size: clamp(2.4rem, 4.7vw, 4rem);
+		line-height: 1.06;
+		margin-bottom: 1.15rem;
+		max-width: 18ch;
+	}
+
+	.hero-lead {
+		font-size: 1.12rem;
+		line-height: 1.65;
+		color: rgba(250, 246, 240, 0.88);
+		max-width: 58ch;
+		margin: 0 0 1.8rem;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.85rem;
+		margin-bottom: 2.35rem;
+	}
+
+	.hero-stats {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1rem;
+		padding-top: 1.6rem;
+		border-top: 1px solid rgba(250, 246, 240, 0.2);
+	}
+
+	.stat strong {
+		display: block;
+		font-family: var(--font-display);
+		font-size: 1.8rem;
+		color: #f4d3a1;
+		line-height: 1;
+		margin-bottom: 0.3rem;
+	}
+
+	.stat span {
+		font-size: 0.78rem;
+		color: rgba(250, 246, 240, 0.78);
+		line-height: 1.3;
+		display: block;
+	}
+
+	.hero-stamp-col {
+		display: flex;
+		justify-content: center;
+	}
+
+	.hero-stamp-card {
+		background: rgba(250, 246, 240, 0.96);
+		padding: 1.5rem 1.5rem 1.25rem;
+		border-radius: 1.75rem;
+		box-shadow: 0 28px 60px rgba(0, 0, 0, 0.36);
+		border: 2px solid rgba(155, 63, 34, 0.3);
+		text-align: center;
+		max-width: 310px;
+		transform: rotate(2deg);
+		transition: transform 0.3s ease;
+	}
+
+	.hero-stamp-card:hover {
+		transform: rotate(0deg) scale(1.02);
+	}
+
+	.hero-stamp-img {
+		width: 245px;
+		height: 245px;
+		margin: 0 auto;
+		mix-blend-mode: multiply;
+	}
+
+	.hero-stamp-caption {
+		margin: 0.75rem 0 0;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--pine);
+		font-weight: 600;
+	}
+
+	/* CATEGORY SHOWCASE */
+	.category-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 1.35rem;
+	}
+
+	.cat-showcase-card {
+		text-align: left;
+		padding: 0;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		cursor: pointer;
+		display: flex;
+		flex-direction: column;
+		box-shadow: var(--shadow-sm);
+		transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+		font-family: inherit;
+	}
+
+	.cat-showcase-card:hover {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-md);
+		border-color: var(--rust);
+	}
+
+	.cat-showcase-media {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+	}
+
+	.cat-showcase-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.45s ease;
+	}
+
+	.cat-showcase-card:hover .cat-showcase-media img {
+		transform: scale(1.06);
+	}
+
+	.cat-showcase-overlay {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to top, rgba(24, 37, 30, 0.4), transparent 55%);
+	}
+
+	.cat-count-badge {
+		position: absolute;
+		bottom: 0.75rem;
+		left: 0.75rem;
+		color: #fff;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 600;
+		padding: 0.26rem 0.68rem;
+		border-radius: 999px;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+	}
+
+	.cat-showcase-body {
+		padding: 1.15rem 1.25rem 1.25rem;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+	}
+
+	.cat-showcase-body h3 {
+		font-size: 1.18rem;
+		margin-bottom: 0.4rem;
+	}
+
+	.cat-showcase-body p {
+		margin: 0 0 0.85rem;
+		font-size: 0.88rem;
+		color: var(--muted);
+		line-height: 1.5;
+	}
+
+	.cat-explore-cta {
+		margin-top: auto;
+		font-size: 0.84rem;
+		font-weight: 700;
+	}
+
+	/* CARDS GRID */
+	.cards-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	/* DIRECTORY CONTROLS */
+	.directory-controls {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		padding: 1.25rem 1.4rem;
+		margin-bottom: 2rem;
+		box-shadow: var(--shadow-sm);
+		display: flex;
+		flex-direction: column;
+		gap: 0.95rem;
+	}
+
+	.search-wrap {
+		position: relative;
+		display: flex;
+		align-items: center;
+	}
+
+	.search-icon {
+		position: absolute;
+		left: 1rem;
+		font-size: 1rem;
+		pointer-events: none;
+	}
+
+	.dir-search-input {
+		width: 100%;
+		font-family: var(--font-sans);
+		font-size: 0.98rem;
+		padding: 0.82rem 1rem 0.82rem 2.75rem;
+		border-radius: 999px;
+		border: 1.5px solid var(--border-strong);
+		background: var(--bg);
+		color: var(--ink);
+		outline: none;
+		transition: border-color 0.16s ease, background 0.16s ease;
+	}
+
+	.dir-search-input:focus {
+		border-color: var(--rust);
+		background: #fff;
+	}
+
+	.filter-group-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+
+	.filter-town-row {
+		padding-top: 0.85rem;
+		border-top: 1px dashed var(--border);
+	}
+
+	.filter-pills {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+	}
+
+	.filter-label {
+		font-family: var(--font-mono);
+		font-size: 0.74rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--muted);
+		font-weight: 600;
+		margin-right: 0.2rem;
+	}
+
+	.filter-chip,
+	.town-chip {
+		font-family: var(--font-sans);
+		font-size: 0.82rem;
+		font-weight: 600;
+		padding: 0.42rem 0.85rem;
+		border-radius: 999px;
+		border: 1px solid var(--border-strong);
+		background: var(--surface);
+		color: var(--ink-soft);
+		cursor: pointer;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		transition: all 0.16s ease;
+	}
+
+	.filter-chip:hover,
+	.town-chip:hover {
+		border-color: var(--rust);
+		color: var(--rust);
+	}
+
+	.filter-chip.is-active {
+		background: var(--rust);
+		border-color: var(--rust);
+		color: #fff;
+	}
+
+	.filter-chip.is-active .cat-dot {
+		box-shadow: 0 0 0 1.5px #fff;
+	}
+
+	.town-chip.is-active {
+		background: var(--pine);
+		border-color: var(--pine);
+		color: #fff;
+	}
+
+	.dir-status-bar {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+		color: var(--muted);
+	}
+
+	.clear-btn {
+		font-family: var(--font-sans);
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: var(--rust);
+		background: #fbf0ec;
+		border: 1px solid #e7c5b8;
+		border-radius: 999px;
+		padding: 0.3rem 0.75rem;
+		cursor: pointer;
+	}
+
+	.empty-state {
+		text-align: center;
+		padding: 3.5rem 1.5rem;
+		background: var(--surface);
+		border: 1px dashed var(--border-strong);
+		border-radius: var(--radius-lg);
+	}
+
+	.empty-state p {
+		color: var(--muted);
+		margin: 0.6rem 0 1.35rem;
+	}
+
+	/* TOWNS GRID */
+	.towns-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	.town-card {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.town-card-media {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+	}
+
+	.town-card-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.town-count-pill {
+		position: absolute;
+		top: 0.75rem;
+		right: 0.75rem;
+		background: rgba(25, 40, 32, 0.85);
+		color: #faf6f0;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 600;
+		padding: 0.28rem 0.68rem;
+		border-radius: 999px;
+	}
+
+	.town-card-body {
+		padding: 1.3rem 1.4rem 1.4rem;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+	}
+
+	.town-tagline {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--rust);
+		margin-bottom: 0.35rem;
+	}
+
+	.town-card-body h3 {
+		font-size: 1.35rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.town-card-body p {
+		margin: 0 0 1rem;
+		font-size: 0.92rem;
+		color: var(--muted);
+	}
+
+	.town-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.38rem;
+		margin-bottom: 1.1rem;
+	}
+
+	.town-card-actions {
+		margin-top: auto;
+		padding-top: 0.85rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.btn-link-reset {
+		background: none;
+		border: none;
+		padding: 0;
+		cursor: pointer;
+		font-family: inherit;
+	}
+
+	/* STAMP CTA */
+	.stamp-cta-section {
+		padding-top: 2rem;
+	}
+
+	.stamp-cta-box {
+		background: linear-gradient(135deg, #fbf7f0 0%, #f1e6d6 100%);
+		border: 2px solid var(--border-strong);
+		border-radius: 1.75rem;
+		padding: 3rem;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: center;
+		gap: 2.75rem;
+		box-shadow: var(--shadow-md);
+	}
+
+	.stamp-cta-seal img {
+		width: 210px;
+		height: 210px;
+		transform: rotate(-5deg);
+	}
+
+	.stamp-cta-copy h2 {
+		font-size: clamp(1.75rem, 3vw, 2.45rem);
+		margin: 0.45rem 0 0.85rem;
+	}
+
+	.stamp-cta-copy p {
+		margin: 0 0 1.5rem;
+		color: var(--ink-soft);
+		font-size: 1.04rem;
+		max-width: 58ch;
+	}
+
+	.stamp-cta-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.85rem;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		border: 0;
+	}
+
+	@media (max-width: 1080px) {
+		.cards-grid,
+		.towns-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 900px) {
+		.hero-grid {
+			grid-template-columns: 1fr;
+			gap: 2.25rem;
+		}
+
+		.hero-stamp-col {
+			justify-content: flex-start;
+		}
+
+		.hero-stamp-card {
+			transform: none;
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+			max-width: none;
+			text-align: left;
+			padding: 0.9rem 1.25rem;
+		}
+
+		.hero-stamp-img {
+			width: 96px;
+			height: 96px;
+			margin: 0;
+		}
+
+		.stamp-cta-box {
+			grid-template-columns: 1fr;
+			text-align: center;
+			padding: 2.25rem 1.5rem;
+			gap: 1.5rem;
+		}
+
+		.stamp-cta-seal img {
+			margin: 0 auto;
+			width: 170px;
+			height: 170px;
+		}
+
+		.stamp-cta-buttons {
+			justify-content: center;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.hero-stats {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.cards-grid,
+		.towns-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	const searchInput = document.getElementById("dir-search") as HTMLInputElement | null;
+	const grid = document.getElementById("directory-grid");
+	const countEl = document.getElementById("dir-result-count");
+	const clearBtn = document.getElementById("dir-clear-btn") as HTMLButtonElement | null;
+	const emptyState = document.getElementById("dir-empty-state");
+	const emptyResetBtn = document.getElementById("empty-reset-btn");
+
+	let currentCat = "all";
+	let currentTown = "all";
+	let currentQuery = "";
+
+	const allCards = Array.from(
+		grid?.querySelectorAll<HTMLElement>("[data-maker-card]") || []
+	);
+	const totalCount = allCards.length;
+
+	function syncDirectoryUI(emitToMap = true) {
+		let visibleCount = 0;
+
+		allCards.forEach((card) => {
+			const cat = card.dataset.category || "";
+			const town = card.dataset.town || "";
+			const blob = card.dataset.search || "";
+
+			const matchCat = currentCat === "all" || cat === currentCat;
+			const matchTown = currentTown === "all" || town === currentTown;
+			const matchQuery = !currentQuery || blob.includes(currentQuery);
+
+			const show = matchCat && matchTown && matchQuery;
+			card.hidden = !show;
+			if (show) visibleCount++;
+		});
+
+		document.querySelectorAll<HTMLButtonElement>("[data-dir-cat]").forEach((btn) => {
+			btn.classList.toggle("is-active", btn.dataset.dirCat === currentCat);
+		});
+
+		document.querySelectorAll<HTMLButtonElement>("[data-dir-town]").forEach((btn) => {
+			btn.classList.toggle("is-active", btn.dataset.dirTown === currentTown);
+		});
+
+		if (countEl) {
+			countEl.textContent = `Showing ${visibleCount} of ${totalCount} makers`;
+		}
+
+		const hasFilter = currentCat !== "all" || currentTown !== "all" || currentQuery.length > 0;
+		if (clearBtn) clearBtn.hidden = !hasFilter;
+		if (emptyState) emptyState.hidden = visibleCount > 0;
+
+		if (emitToMap) {
+			window.dispatchEvent(
+				new CustomEvent("mibc:directory-filter", {
+					detail: { category: currentCat, town: currentTown },
+				})
+			);
+		}
+	}
+
+	function resetAll() {
+		currentCat = "all";
+		currentTown = "all";
+		currentQuery = "";
+		if (searchInput) searchInput.value = "";
+		syncDirectoryUI(true);
+	}
+
+	// Category filter buttons
+	document.querySelectorAll<HTMLButtonElement>("[data-dir-cat]").forEach((btn) => {
+		btn.addEventListener("click", () => {
+			currentCat = btn.dataset.dirCat || "all";
+			syncDirectoryUI(true);
+		});
+	});
+
+	// Town filter buttons
+	document.querySelectorAll<HTMLButtonElement>("[data-dir-town]").forEach((btn) => {
+		btn.addEventListener("click", () => {
+			currentTown = btn.dataset.dirTown || "all";
+			syncDirectoryUI(true);
+		});
+	});
+
+	// Search input
+	searchInput?.addEventListener("input", () => {
+		currentQuery = searchInput.value.trim().toLowerCase();
+		syncDirectoryUI(false);
+	});
+
+	clearBtn?.addEventListener("click", resetAll);
+	emptyResetBtn?.addEventListener("click", resetAll);
+
+	// Category showcase cards jump down to directory and filter
+	document.querySelectorAll<HTMLButtonElement>("[data-jump-category]").forEach((card) => {
+		card.addEventListener("click", () => {
+			currentCat = card.dataset.jumpCategory || "all";
+			currentTown = "all";
+			syncDirectoryUI(true);
+			document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
+		});
+	});
+
+	// Town cards jump to directory filtered by town
+	document.querySelectorAll<HTMLButtonElement>("[data-jump-town]").forEach((btn) => {
+		btn.addEventListener("click", () => {
+			currentTown = btn.dataset.jumpTown || "all";
+			currentCat = "all";
+			syncDirectoryUI(true);
+			document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
+		});
+	});
+
+	// "Locate on Map" buttons on every card
+	document.querySelectorAll<HTMLButtonElement>("[data-locate-slug]").forEach((btn) => {
+		btn.addEventListener("click", () => {
+			const slug = btn.dataset.locateSlug;
+			if (slug) {
+				window.dispatchEvent(new CustomEvent("mibc:focus-maker", { detail: { slug } }));
+			}
+		});
+	});
+
+	// Sync when map toolbar changes filter
+	window.addEventListener("mibc:map-filter", ((
+		e: CustomEvent<{ category: string; town: string }>
+	) => {
+		currentCat = e.detail.category;
+		currentTown = e.detail.town;
+		syncDirectoryUI(false);
+	}) as EventListener);
+
+	// Read URL query params on initial load (e.g., from footer links)
+	const params = new URLSearchParams(window.location.search);
+	const paramCat = params.get("category");
+	const paramTown = params.get("town");
+	if (paramCat) currentCat = paramCat;
+	if (paramTown) currentTown = paramTown;
+	if (paramCat || paramTown) {
+		syncDirectoryUI(true);
+	}
+</script>

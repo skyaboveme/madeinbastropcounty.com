@@ -1,0 +1,379 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CATEGORIES, TOWNS } from "../data/makers";
+---
+
+<BaseLayout
+	title="Submit a Bastrop County Maker or Service"
+	description="Nominate your locally made product, farm, artisan workshop, manufacturer, or local trade service in Bastrop County, Texas."
+	canonicalPath="/submit"
+	activeNav="submit"
+>
+	<section class="section">
+		<div class="container submit-grid">
+			<div class="submit-intro">
+				<img
+					src="/images/stamp-logo.jpg"
+					alt="Made in Bastrop County Official Stamp Seal"
+					class="submit-stamp stamp-logo-blend"
+					width="175"
+					height="175"
+				/>
+				<span class="eyebrow">Put Your Craft on the Map</span>
+				<h1>Submit a Bastrop County Maker or Service</h1>
+				<p class="submit-lead">
+					We feature businesses, family farms, artisans, food &amp; beverage producers,
+					manufacturers, studios, and local skilled trades operating right here in Bastrop County,
+					Texas.
+				</p>
+
+				<div class="criteria-card">
+					<h3>What Qualifies for the Stamp?</h3>
+					<ul>
+						<li>Products crafted, roasted, brewed, baked, grown, or manufactured in Bastrop County.</li>
+						<li>Services, studios, and skilled trades headquartered in Bastrop, Elgin, Smithville, Cedar Creek, McDade, Red Rock, Paige, Rosanky, or Rockne.</li>
+						<li>Open to both established local landmarks and independent farmers market / home-studio makers.</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="submit-form-card">
+				<form id="maker-submit-form" class="maker-form">
+					<div class="form-row">
+						<label for="biz-name">Business or Maker Name *</label>
+						<input id="biz-name" name="name" type="text" required placeholder="e.g., Lost Pines Woodworks" />
+					</div>
+
+					<div class="form-two">
+						<div class="form-row">
+							<label for="biz-category">Category *</label>
+							<select id="biz-category" name="category" required>
+								<option value="">Choose a category...</option>
+								{CATEGORIES.map((c) => (
+									<option value={c.name}>{c.name}</option>
+								))}
+							</select>
+						</div>
+
+						<div class="form-row">
+							<label for="biz-town">Bastrop County Town *</label>
+							<select id="biz-town" name="town" required>
+								<option value="">Choose a town...</option>
+								{TOWNS.map((t) => (
+									<option value={t.name}>{t.name}</option>
+								))}
+								<option value="Paige">Paige</option>
+								<option value="Rosanky">Rosanky</option>
+								<option value="Rockne">Rockne</option>
+								<option value="Other Bastrop County">Other Bastrop County</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="form-row">
+						<label for="biz-products">What Do You Make, Grow, or Provide? *</label>
+						<input
+							id="biz-products"
+							name="products"
+							type="text"
+							required
+							placeholder="e.g., Hand-turned pecan bowls, custom mesquite dining tables"
+						/>
+					</div>
+
+					<div class="form-row">
+						<label for="biz-address">Street Address or Farmers Market Location</label>
+						<input
+							id="biz-address"
+							name="address"
+							type="text"
+							placeholder="e.g., 912 Main St, Bastrop, TX 78602"
+						/>
+					</div>
+
+					<div class="form-two">
+						<div class="form-row">
+							<label for="biz-website">Website or Instagram URL</label>
+							<input id="biz-website" name="website" type="url" placeholder="https://..." />
+						</div>
+						<div class="form-row">
+							<label for="biz-email">Contact Email *</label>
+							<input id="biz-email" name="email" type="email" required placeholder="you@example.com" />
+						</div>
+					</div>
+
+					<div class="form-row">
+						<label for="biz-story">Tell Us Your Bastrop County Story *</label>
+						<textarea
+							id="biz-story"
+							name="story"
+							rows="4"
+							required
+							placeholder="Share when you started, how your product is made in Bastrop County, and where locals can find or hire you."
+						></textarea>
+					</div>
+
+					<button type="submit" class="btn btn-primary submit-btn">
+						Submit Listing Request →
+					</button>
+				</form>
+
+				<div id="submit-confirmation" class="submit-confirm" hidden>
+					<div class="confirm-icon">★</div>
+					<h3>Thank you — your Bastrop County listing is ready!</h3>
+					<p>
+						We formatted your maker details below. Click to send it directly to our editors or copy
+						the listing summary so we can add your pin to the county map.
+					</p>
+					<pre id="submit-preview" class="submit-preview"></pre>
+					<div class="confirm-actions">
+						<a id="mailto-link" href="#" class="btn btn-primary">Send via Email ↗</a>
+						<button type="button" id="copy-summary-btn" class="btn btn-outline">
+							Copy Listing Details
+						</button>
+						<button type="button" id="submit-another-btn" class="btn btn-outline">
+							Submit Another
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.submit-grid {
+		display: grid;
+		grid-template-columns: 0.9fr 1.15fr;
+		gap: 3rem;
+		align-items: start;
+	}
+
+	.submit-stamp {
+		width: 165px;
+		height: 165px;
+		margin-bottom: 1rem;
+		transform: rotate(-4deg);
+	}
+
+	.submit-intro h1 {
+		font-size: clamp(2rem, 3.6vw, 2.85rem);
+		margin: 0.45rem 0 0.95rem;
+	}
+
+	.submit-lead {
+		color: var(--muted);
+		font-size: 1.05rem;
+		margin: 0 0 1.75rem;
+	}
+
+	.criteria-card {
+		background: var(--bg-deep);
+		border: 1px solid var(--border-strong);
+		border-left: 4px solid var(--pine);
+		border-radius: var(--radius-md);
+		padding: 1.35rem 1.5rem;
+	}
+
+	.criteria-card h3 {
+		font-size: 1.15rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.criteria-card ul {
+		margin: 0;
+		padding-left: 1.2rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		color: var(--ink-soft);
+		font-size: 0.92rem;
+	}
+
+	.submit-form-card {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		padding: 2rem;
+		box-shadow: var(--shadow-md);
+	}
+
+	.maker-form {
+		display: flex;
+		flex-direction: column;
+		gap: 1.1rem;
+	}
+
+	.form-two {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+	}
+
+	.form-row {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
+
+	.form-row label {
+		font-size: 0.84rem;
+		font-weight: 700;
+		color: var(--ink);
+	}
+
+	.form-row input,
+	.form-row select,
+	.form-row textarea {
+		font-family: var(--font-sans);
+		font-size: 0.95rem;
+		padding: 0.72rem 0.9rem;
+		border-radius: 0.65rem;
+		border: 1.5px solid var(--border-strong);
+		background: var(--bg);
+		color: var(--ink);
+		outline: none;
+	}
+
+	.form-row input:focus,
+	.form-row select:focus,
+	.form-row textarea:focus {
+		border-color: var(--rust);
+		background: #fff;
+	}
+
+	.submit-btn {
+		margin-top: 0.4rem;
+		width: 100%;
+		padding-block: 0.92rem;
+	}
+
+	.submit-confirm {
+		text-align: left;
+	}
+
+	.confirm-icon {
+		width: 3rem;
+		height: 3rem;
+		border-radius: 999px;
+		background: var(--pine);
+		color: #f4d3a1;
+		display: grid;
+		place-items: center;
+		font-size: 1.4rem;
+		margin-bottom: 1rem;
+	}
+
+	.submit-confirm h3 {
+		font-size: 1.5rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.submit-confirm p {
+		color: var(--muted);
+		margin: 0 0 1rem;
+	}
+
+	.submit-preview {
+		background: var(--bg);
+		border: 1px solid var(--border);
+		border-radius: 0.75rem;
+		padding: 1rem;
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		white-space: pre-wrap;
+		overflow-x: auto;
+		margin: 0 0 1.25rem;
+		color: var(--ink-soft);
+	}
+
+	.confirm-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+	}
+
+	@media (max-width: 900px) {
+		.submit-grid {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.form-two {
+			grid-template-columns: 1fr;
+		}
+
+		.submit-form-card {
+			padding: 1.4rem;
+		}
+	}
+</style>
+
+<script>
+	const form = document.getElementById("maker-submit-form") as HTMLFormElement | null;
+	const confirmBox = document.getElementById("submit-confirmation");
+	const preview = document.getElementById("submit-preview");
+	const mailtoLink = document.getElementById("mailto-link") as HTMLAnchorElement | null;
+	const copyBtn = document.getElementById("copy-summary-btn");
+	const anotherBtn = document.getElementById("submit-another-btn");
+
+	let lastSummary = "";
+
+	form?.addEventListener("submit", (e) => {
+		e.preventDefault();
+		const data = new FormData(form);
+		const name = String(data.get("name") || "").trim();
+		const category = String(data.get("category") || "").trim();
+		const town = String(data.get("town") || "").trim();
+		const products = String(data.get("products") || "").trim();
+		const address = String(data.get("address") || "Not provided").trim();
+		const website = String(data.get("website") || "Not provided").trim();
+		const email = String(data.get("email") || "").trim();
+		const story = String(data.get("story") || "").trim();
+
+		lastSummary = [
+			`Made in Bastrop County Listing Submission`,
+			`----------------------------------------`,
+			`Name: ${name}`,
+			`Category: ${category}`,
+			`Town: ${town}, TX`,
+			`Products / Services: ${products}`,
+			`Address / Market: ${address}`,
+			`Website: ${website}`,
+			`Contact Email: ${email}`,
+			``,
+			`Story:`,
+			story,
+		].join("\n");
+
+		if (preview) preview.textContent = lastSummary;
+		if (mailtoLink) {
+			mailtoLink.href = `mailto:hello@madeinbastropcounty.com?subject=${encodeURIComponent(
+				`Made in Bastrop County Listing: ${name} (${town})`
+			)}&body=${encodeURIComponent(lastSummary)}`;
+		}
+
+		form.hidden = true;
+		if (confirmBox) confirmBox.hidden = false;
+	});
+
+	copyBtn?.addEventListener("click", async () => {
+		try {
+			await navigator.clipboard.writeText(lastSummary);
+			copyBtn.textContent = "✓ Copied!";
+			setTimeout(() => {
+				copyBtn.textContent = "Copy Listing Details";
+			}, 2000);
+		} catch {
+			copyBtn.textContent = "Select & Copy Above";
+		}
+	});
+
+	anotherBtn?.addEventListener("click", () => {
+		form?.reset();
+		if (form) form.hidden = false;
+		if (confirmBox) confirmBox.hidden = true;
+	});
+</script>

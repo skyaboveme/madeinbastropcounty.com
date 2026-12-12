@@ -1,0 +1,507 @@
+---
+import { CATEGORIES, TOWNS, type Maker } from "../data/makers";
+
+interface Props {
+	makers: Maker[];
+	mapId?: string;
+	height?: string;
+	showControls?: boolean;
+	initialCenter?: [number, number];
+	initialZoom?: number;
+	singleMakerMode?: boolean;
+	fullScreenLink?: boolean;
+}
+
+const {
+	makers,
+	mapId = "bastrop-county-map",
+	height = "600px",
+	showControls = true,
+	initialCenter = [30.165, -97.325],
+	initialZoom = 10,
+	singleMakerMode = false,
+	fullScreenLink = true,
+} = Astro.props;
+
+const categoryColors = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.color]));
+const categoryNames = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.shortName]));
+
+const serializedMakers = makers.map((m) => ({
+	slug: m.slug,
+	name: m.name,
+	tagline: m.tagline,
+	category: m.category,
+	categoryName: categoryNames[m.category],
+	color: categoryColors[m.category],
+	town: m.town,
+	address: m.address,
+	lat: m.lat,
+	lng: m.lng,
+	image: m.image,
+	products: m.products.slice(0, 3),
+}));
+---
+
+<div
+	class="county-map-shell"
+	data-map-shell={mapId}
+	data-single={singleMakerMode ? "true" : "false"}
+>
+	{showControls && (
+		<div class="map-toolbar">
+			<div class="map-toolbar-row">
+				<div class="map-town-jumps" role="group" aria-label="Jump to Bastrop County town">
+					<span class="toolbar-label">Jump to Town:</span>
+					<button type="button" class="map-pill is-active" data-map-town="all">
+						All County ({makers.length})
+					</button>
+					{TOWNS.map((t) => (
+						<button
+							type="button"
+							class="map-pill"
+							data-map-town={t.name}
+							data-lat={t.lat}
+							data-lng={t.lng}
+							data-zoom={t.zoom}
+						>
+							{t.name}
+						</button>
+					))}
+				</div>
+
+				<div class="map-toolbar-actions">
+					<span class="map-live-count" data-map-count>
+						Showing {makers.length} of {makers.length} locations
+					</span>
+					<button type="button" class="map-reset-btn" data-map-reset>
+						↺ Fit All Pins
+					</button>
+					{fullScreenLink && (
+						<a href="/map" class="map-expand-link">
+							⤢ Full-Screen Map
+						</a>
+					)}
+				</div>
+			</div>
+
+			<div class="map-category-legend" role="group" aria-label="Filter map pins by category">
+				<button type="button" class="legend-chip is-active" data-map-cat="all">
+					All Categories
+				</button>
+				{CATEGORIES.map((cat) => (
+					<button type="button" class="legend-chip" data-map-cat={cat.slug}>
+						<span class="cat-dot" style={`background:${cat.color}`}></span>
+						{cat.shortName}
+					</button>
+				))}
+			</div>
+		</div>
+	)}
+
+	<div class="map-canvas-wrap">
+		<div
+			id={mapId}
+			class="county-map-canvas"
+			style={`height: ${height};`}
+			data-makers={JSON.stringify(serializedMakers)}
+			data-center={JSON.stringify(initialCenter)}
+			data-zoom={String(initialZoom)}
+			data-single={singleMakerMode ? "true" : "false"}
+		></div>
+	</div>
+</div>
+
+<style>
+	.county-map-shell {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		box-shadow: var(--shadow-md);
+	}
+
+	.map-toolbar {
+		padding: 1rem 1.25rem;
+		background: #fdfbf8;
+		border-bottom: 1px solid var(--border);
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+	}
+
+	.map-toolbar-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+
+	.map-town-jumps {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.42rem;
+	}
+
+	.toolbar-label {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--muted);
+		margin-right: 0.25rem;
+	}
+
+	.map-pill,
+	.legend-chip {
+		font-family: var(--font-sans);
+		font-size: 0.8rem;
+		font-weight: 600;
+		padding: 0.36rem 0.78rem;
+		border-radius: 999px;
+		border: 1px solid var(--border-strong);
+		background: var(--surface);
+		color: var(--ink-soft);
+		cursor: pointer;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		transition: all 0.16s ease;
+	}
+
+	.map-pill:hover,
+	.legend-chip:hover {
+		border-color: var(--rust);
+		color: var(--rust);
+	}
+
+	.map-pill.is-active {
+		background: var(--pine);
+		border-color: var(--pine);
+		color: #fff;
+	}
+
+	.legend-chip.is-active {
+		background: var(--rust);
+		border-color: var(--rust);
+		color: #fff;
+	}
+
+	.legend-chip.is-active .cat-dot {
+		box-shadow: 0 0 0 1.5px #fff;
+	}
+
+	.map-toolbar-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.65rem;
+	}
+
+	.map-live-count {
+		font-family: var(--font-mono);
+		font-size: 0.74rem;
+		color: var(--muted);
+	}
+
+	.map-reset-btn,
+	.map-expand-link {
+		font-family: var(--font-sans);
+		font-size: 0.8rem;
+		font-weight: 700;
+		padding: 0.36rem 0.8rem;
+		border-radius: 999px;
+		border: 1px solid var(--border-strong);
+		background: var(--bg);
+		color: var(--ink);
+		text-decoration: none;
+		cursor: pointer;
+		transition: all 0.16s ease;
+	}
+
+	.map-reset-btn:hover,
+	.map-expand-link:hover {
+		background: var(--rust);
+		border-color: var(--rust);
+		color: #fff;
+	}
+
+	.map-category-legend {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.42rem;
+		padding-top: 0.75rem;
+		border-top: 1px dashed var(--border);
+	}
+
+	.map-canvas-wrap {
+		position: relative;
+		width: 100%;
+	}
+
+	.county-map-canvas {
+		width: 100%;
+		min-height: 360px;
+		z-index: 1;
+		background: #ebe4d8;
+	}
+
+	@media (max-width: 768px) {
+		.county-map-canvas {
+			height: 440px !important;
+		}
+	}
+</style>
+
+<script>
+	import L from "leaflet";
+	import "leaflet/dist/leaflet.css";
+
+	interface MapMaker {
+		slug: string;
+		name: string;
+		tagline: string;
+		category: string;
+		categoryName: string;
+		color: string;
+		town: string;
+		address: string;
+		lat: number;
+		lng: number;
+		image: string;
+		products: string[];
+	}
+
+	function escapeHtml(str: string): string {
+		return str
+			.replace(/&/g, "&amp;")
+			.replace(/</g, "&lt;")
+			.replace(/>/g, "&gt;")
+			.replace(/"/g, "&quot;");
+	}
+
+	function initAllMaps() {
+		document.querySelectorAll<HTMLElement>(".county-map-canvas").forEach((el) => {
+			if (el.dataset.initialized === "true") return;
+			el.dataset.initialized = "true";
+
+			const makers: MapMaker[] = JSON.parse(el.dataset.makers || "[]");
+			const center: [number, number] = JSON.parse(el.dataset.center || "[30.165, -97.325]");
+			const zoom = Number(el.dataset.zoom || "10");
+			const singleMode = el.dataset.single === "true";
+
+			const map = L.map(el, {
+				center,
+				zoom,
+				scrollWheelZoom: false,
+				zoomControl: true,
+			});
+
+			// Warm-toned CartoDB Voyager tiles with full Bastrop County street & town detail
+			L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+				attribution:
+					'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+				subdomains: "abcd",
+				maxZoom: 19,
+			}).addTo(map);
+
+			// Enable scroll wheel zoom only after user clicks the map so page scrolling stays smooth
+			map.on("click", () => {
+				map.scrollWheelZoom.enable();
+			});
+			map.on("mouseout", () => {
+				map.scrollWheelZoom.disable();
+			});
+
+			const markerLayer = L.layerGroup().addTo(map);
+			const markerBySlug = new Map<string, L.Marker>();
+
+			function createIcon(color: string) {
+				return L.divIcon({
+					className: "mibc-pin-wrap",
+					html: `<div class="mibc-pin" style="background:${color}"></div>`,
+					iconSize: [28, 28],
+					iconAnchor: [14, 28],
+					popupAnchor: [0, -28],
+				});
+			}
+
+			function buildPopupHtml(m: MapMaker): string {
+				const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+					`${m.name} ${m.address}`
+				)}`;
+				return `
+					<div class="map-popup-card">
+						<img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" class="map-popup-img" loading="lazy" />
+						<div class="map-popup-body">
+							<div class="map-popup-top">
+								<span class="map-popup-cat" style="background:${escapeHtml(m.color)}">${escapeHtml(m.categoryName)}</span>
+								<span class="map-popup-town">${escapeHtml(m.town)}, TX</span>
+							</div>
+							<h3 class="map-popup-title">${escapeHtml(m.name)}</h3>
+							<p class="map-popup-desc">${escapeHtml(m.tagline)}</p>
+							<p class="map-popup-addr">📍 ${escapeHtml(m.address)}</p>
+							<div class="map-popup-actions">
+								<a href="/makers/${escapeHtml(m.slug)}" class="map-popup-link">View Details →</a>
+								<a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="map-popup-dir">Directions ↗</a>
+							</div>
+						</div>
+					</div>
+				`;
+			}
+
+			let activeCategory = "all";
+			let activeTown = "all";
+
+			const shell = el.closest<HTMLElement>("[data-map-shell]");
+			const countEl = shell?.querySelector<HTMLElement>("[data-map-count]");
+
+			function renderMarkers(fitBounds = false) {
+				markerLayer.clearLayers();
+				markerBySlug.clear();
+
+				const visible = makers.filter((m) => {
+					const catOk = activeCategory === "all" || m.category === activeCategory;
+					const townOk = activeTown === "all" || m.town === activeTown;
+					return catOk && townOk;
+				});
+
+				const latLngs: [number, number][] = [];
+
+				visible.forEach((m) => {
+					const marker = L.marker([m.lat, m.lng], {
+						icon: createIcon(m.color),
+						title: m.name,
+					}).addTo(markerLayer);
+
+					marker.bindPopup(buildPopupHtml(m), { maxWidth: 300 });
+					markerBySlug.set(m.slug, marker);
+					latLngs.push([m.lat, m.lng]);
+				});
+
+				if (countEl) {
+					countEl.textContent = `Showing ${visible.length} of ${makers.length} locations`;
+				}
+
+				if (fitBounds && latLngs.length > 0 && !singleMode) {
+					if (latLngs.length === 1) {
+						map.flyTo(latLngs[0], 14, { duration: 0.7 });
+					} else {
+						map.fitBounds(L.latLngBounds(latLngs), { padding: [46, 46], maxZoom: 13 });
+					}
+				}
+			}
+
+			renderMarkers(!singleMode);
+
+			if (singleMode && makers.length === 1) {
+				const m = markerBySlug.get(makers[0].slug);
+				if (m) m.openPopup();
+			}
+
+			// Wire toolbar buttons
+			shell?.querySelectorAll<HTMLButtonElement>("[data-map-cat]").forEach((btn) => {
+				btn.addEventListener("click", () => {
+					activeCategory = btn.dataset.mapCat || "all";
+					shell.querySelectorAll("[data-map-cat]").forEach((b) => b.classList.remove("is-active"));
+					btn.classList.add("is-active");
+					renderMarkers(true);
+					window.dispatchEvent(
+						new CustomEvent("mibc:map-filter", {
+							detail: { category: activeCategory, town: activeTown },
+						})
+					);
+				});
+			});
+
+			shell?.querySelectorAll<HTMLButtonElement>("[data-map-town]").forEach((btn) => {
+				btn.addEventListener("click", () => {
+					activeTown = btn.dataset.mapTown || "all";
+					shell.querySelectorAll("[data-map-town]").forEach((b) => b.classList.remove("is-active"));
+					btn.classList.add("is-active");
+					renderMarkers(false);
+					if (activeTown === "all") {
+						renderMarkers(true);
+					} else if (btn.dataset.lat && btn.dataset.lng) {
+						map.flyTo(
+							[Number(btn.dataset.lat), Number(btn.dataset.lng)],
+							Number(btn.dataset.zoom || "13"),
+							{ duration: 0.75 }
+						);
+					}
+					window.dispatchEvent(
+						new CustomEvent("mibc:map-filter", {
+							detail: { category: activeCategory, town: activeTown },
+						})
+					);
+				});
+			});
+
+			shell?.querySelector<HTMLButtonElement>("[data-map-reset]")?.addEventListener("click", () => {
+				activeCategory = "all";
+				activeTown = "all";
+				shell.querySelectorAll("[data-map-cat]").forEach((b) =>
+					b.classList.toggle("is-active", b.getAttribute("data-map-cat") === "all")
+				);
+				shell.querySelectorAll("[data-map-town]").forEach((b) =>
+					b.classList.toggle("is-active", b.getAttribute("data-map-town") === "all")
+				);
+				renderMarkers(true);
+				window.dispatchEvent(
+					new CustomEvent("mibc:map-filter", { detail: { category: "all", town: "all" } })
+				);
+			});
+
+			// Sync from directory filters or "Locate on Map" button clicks
+			window.addEventListener("mibc:focus-maker", ((e: CustomEvent<{ slug: string }>) => {
+				if (singleMode) return;
+				const slug = e.detail?.slug;
+				if (!slug) return;
+				const target = makers.find((m) => m.slug === slug);
+				if (!target) return;
+
+				// Ensure marker is visible
+				if (!markerBySlug.has(slug)) {
+					activeCategory = "all";
+					activeTown = "all";
+					shell?.querySelectorAll("[data-map-cat]").forEach((b) =>
+						b.classList.toggle("is-active", b.getAttribute("data-map-cat") === "all")
+					);
+					shell?.querySelectorAll("[data-map-town]").forEach((b) =>
+						b.classList.toggle("is-active", b.getAttribute("data-map-town") === "all")
+					);
+					renderMarkers(false);
+				}
+
+				const marker = markerBySlug.get(slug);
+				if (marker) {
+					el.scrollIntoView({ behavior: "smooth", block: "center" });
+					setTimeout(() => {
+						map.flyTo([target.lat, target.lng], 14, { duration: 0.8 });
+						setTimeout(() => marker.openPopup(), 450);
+					}, 250);
+				}
+			}) as EventListener);
+
+			window.addEventListener("mibc:directory-filter", ((
+				e: CustomEvent<{ category: string; town: string }>
+			) => {
+				if (singleMode) return;
+				activeCategory = e.detail.category;
+				activeTown = e.detail.town;
+				shell?.querySelectorAll("[data-map-cat]").forEach((b) =>
+					b.classList.toggle("is-active", b.getAttribute("data-map-cat") === activeCategory)
+				);
+				shell?.querySelectorAll("[data-map-town]").forEach((b) =>
+					b.classList.toggle("is-active", b.getAttribute("data-map-town") === activeTown)
+				);
+				renderMarkers(false);
+			}) as EventListener);
+		});
+	}
+
+	initAllMaps();
+</script>

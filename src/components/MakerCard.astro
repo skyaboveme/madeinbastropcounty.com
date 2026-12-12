@@ -1,0 +1,71 @@
+---
+import { getCategory, type Maker } from "../data/makers";
+
+interface Props {
+	maker: Maker;
+	showLocateBtn?: boolean;
+}
+
+const { maker, showLocateBtn = true } = Astro.props;
+const cat = getCategory(maker.category);
+const searchBlob = [
+	maker.name,
+	maker.tagline,
+	maker.town,
+	cat.name,
+	maker.address,
+	...maker.products,
+	...maker.highlights,
+]
+	.join(" ")
+	.toLowerCase();
+---
+
+<article
+	class="maker-card"
+	data-maker-card
+	data-category={maker.category}
+	data-town={maker.town}
+	data-search={searchBlob}
+>
+	<a href={`/makers/${maker.slug}`} class="maker-card-media" aria-label={`View ${maker.name}`}>
+		<img src={maker.image} alt={maker.imageAlt} loading="lazy" width="600" height="375" />
+		<div class="maker-card-badges">
+			<span class="badge-cat" style={`background:${cat.color}`}>{cat.shortName}</span>
+			<span class="badge-town">{maker.town}, TX</span>
+		</div>
+	</a>
+
+	<div class="maker-card-body">
+		{maker.founded && <div class="maker-card-meta">{maker.founded}</div>}
+		<h3 class="maker-card-title">
+			<a href={`/makers/${maker.slug}`}>{maker.name}</a>
+		</h3>
+		<p class="maker-card-tagline">{maker.tagline}</p>
+
+		<div class="maker-products" aria-label="Products and services made here">
+			{maker.products.slice(0, 3).map((product) => (
+				<span class="maker-product-tag">{product}</span>
+			))}
+			{maker.products.length > 3 && (
+				<span class="maker-product-tag">+{maker.products.length - 3} more</span>
+			)}
+		</div>
+
+		<div class="maker-card-footer">
+			<a href={`/makers/${maker.slug}`} class="card-action-link">
+				Full Details →
+			</a>
+			{showLocateBtn && (
+				<button
+					type="button"
+					class="card-map-btn"
+					data-locate-slug={maker.slug}
+					aria-label={`Locate ${maker.name} on the county map`}
+				>
+					📍 Map
+				</button>
+			)}
+		</div>
+	</div>
+</article>

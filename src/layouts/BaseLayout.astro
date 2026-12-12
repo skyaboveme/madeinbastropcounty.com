@@ -1,0 +1,178 @@
+---
+import "../styles/global.css";
+import { CATEGORIES, TOWNS, MAKERS } from "../data/makers";
+
+interface Props {
+	title: string;
+	description?: string;
+	ogImage?: string;
+	canonicalPath?: string;
+	activeNav?: "home" | "map" | "submit";
+}
+
+const {
+	title,
+	description = "Discover products, makers, craft food & beverages, farms, brickworks, aerospace manufacturers, artisans, and services proudly made in Bastrop County, Texas.",
+	ogImage = "/images/hero-workbench.jpg",
+	canonicalPath = "/",
+	activeNav = "home",
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, "https://madeinbastropcounty.com").toString();
+const fullTitle = title === "Made in Bastrop County"
+	? "Made in Bastrop County, Texas — Makers, Products, Services & County Map"
+	: `${title} | Made in Bastrop County, TX`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={`https://madeinbastropcounty.com${ogImage}`} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="container header-inner">
+				<a href="/" class="brand-link" aria-label="Made in Bastrop County Home">
+					<img
+						src="/images/stamp-logo.jpg"
+						alt="Made in Bastrop County Texas Official Stamp Seal"
+						class="brand-stamp stamp-logo-blend"
+						width="56"
+						height="56"
+					/>
+					<span class="brand-text">
+						<span class="brand-title">Made in Bastrop County</span>
+						<span class="brand-sub">Texas • Est. 1832 • {MAKERS.length} Local Makers</span>
+					</span>
+				</a>
+
+				<button
+					type="button"
+					class="mobile-menu-btn"
+					aria-expanded="false"
+					aria-controls="site-nav"
+					id="mobile-menu-toggle"
+				>
+					☰ Menu
+				</button>
+
+				<nav class="main-nav" id="site-nav" aria-label="Primary Navigation">
+					<a href="/#county-map" class="nav-link" aria-current={activeNav === "home" ? "page" : undefined}>
+						County Map
+					</a>
+					<a href="/#directory" class="nav-link">Directory</a>
+					<a href="/#towns" class="nav-link">Towns</a>
+					<a href="/map" class="nav-link" aria-current={activeNav === "map" ? "page" : undefined}>
+						Full-Screen Map
+					</a>
+					<a href="/submit" class="btn btn-primary nav-cta" aria-current={activeNav === "submit" ? "page" : undefined}>
+						+ Submit a Maker
+					</a>
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<slot />
+		</main>
+
+		<footer class="site-footer">
+			<div class="container">
+				<div class="footer-grid">
+					<div class="footer-brand">
+						<img
+							src="/images/stamp-logo.jpg"
+							alt="Made in Bastrop County Stamp Seal"
+							class="footer-stamp stamp-badge-circle"
+							width="88"
+							height="88"
+							loading="lazy"
+						/>
+						<div>
+							<h3>Made in Bastrop County</h3>
+							<p>
+								An independent showcase of the food producers, craft brewers, distillers, family
+								farms, brickworks, aerospace innovators, artisans, and skilled trades building real
+								things across Bastrop County, Texas.
+							</p>
+						</div>
+					</div>
+
+					<div class="footer-col">
+						<h4>Explore</h4>
+						<ul>
+							<li><a href="/#county-map">Interactive County Map</a></li>
+							<li><a href="/map">Full-Screen Map Explorer</a></li>
+							<li><a href="/#directory">Browse All {MAKERS.length} Makers</a></li>
+							<li><a href="/#towns">Bastrop County Towns</a></li>
+							<li><a href="/submit">Submit a Business or Maker</a></li>
+						</ul>
+					</div>
+
+					<div class="footer-col">
+						<h4>Categories</h4>
+						<ul>
+							{CATEGORIES.map((cat) => (
+								<li>
+									<a href={`/?category=${cat.slug}#directory`}>{cat.shortName}</a>
+								</li>
+							))}
+						</ul>
+					</div>
+
+					<div class="footer-col">
+						<h4>Communities</h4>
+						<ul>
+							{TOWNS.map((town) => (
+								<li>
+									<a href={`/?town=${encodeURIComponent(town.name)}#directory`}>{town.name}, TX</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+
+				<div class="footer-bottom">
+					<span>© {new Date().getFullYear()} Made in Bastrop County • madeinbastropcounty.com</span>
+					<span>Bastrop • Elgin • Smithville • Cedar Creek • McDade • Red Rock</span>
+				</div>
+			</div>
+		</footer>
+
+		<script>
+			const btn = document.getElementById("mobile-menu-toggle");
+			const nav = document.getElementById("site-nav");
+			if (btn && nav) {
+				btn.addEventListener("click", () => {
+					const open = nav.classList.toggle("is-open");
+					btn.setAttribute("aria-expanded", String(open));
+				});
+				nav.querySelectorAll("a").forEach((link) => {
+					link.addEventListener("click", () => {
+						nav.classList.remove("is-open");
+						btn.setAttribute("aria-expanded", "false");
+					});
+				});
+			}
+		</script>
+	</body>
+</html>

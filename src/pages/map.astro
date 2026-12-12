@@ -1,0 +1,278 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CountyMap from "../components/CountyMap.astro";
+import { CATEGORIES, MAKERS, getCategory } from "../data/makers";
+---
+
+<BaseLayout
+	title="Interactive Bastrop County Map"
+	description="Full-screen interactive map of all products, makers, breweries, farms, brickworks, aerospace companies, and services made in Bastrop County, Texas."
+	canonicalPath="/map"
+	activeNav="map"
+>
+	<section class="map-explorer-header">
+		<div class="container map-explorer-head-inner">
+			<div>
+				<span class="eyebrow">Full-Screen Atlas • {MAKERS.length} Locations Mapped</span>
+				<h1>Bastrop County Makers Map</h1>
+			</div>
+			<div class="head-actions">
+				<a href="/#directory" class="btn btn-outline">← Directory View</a>
+				<a href="/submit" class="btn btn-primary">+ Add Your Location</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="explorer-split-wrap">
+		<div class="container explorer-split">
+			<aside class="explorer-sidebar" aria-label="List of mapped Bastrop County makers">
+				<div class="sidebar-search-box">
+					<input
+						type="search"
+						id="sidebar-search"
+						placeholder="Filter list by name, town, or product..."
+						aria-label="Filter mapped locations"
+					/>
+					<span class="sidebar-hint">Click any maker to fly straight to their pin</span>
+				</div>
+
+				<div class="sidebar-list" id="explorer-list">
+					{MAKERS.map((m) => {
+						const cat = getCategory(m.category);
+						const blob = `${m.name} ${m.town} ${cat.name} ${m.products.join(" ")}`.toLowerCase();
+						return (
+							<button
+								type="button"
+								class="sidebar-item"
+								data-sidebar-item
+								data-slug={m.slug}
+								data-category={m.category}
+								data-town={m.town}
+								data-search={blob}
+							>
+								<img src={m.image} alt={m.name} width="84" height="64" loading="lazy" />
+								<div class="sidebar-item-text">
+									<div class="sidebar-item-meta">
+										<span class="cat-dot" style={`background:${cat.color}`}></span>
+										<span>{m.town}</span>
+										<span>•</span>
+										<span>{cat.shortName}</span>
+									</div>
+									<strong>{m.name}</strong>
+									<p>{m.tagline}</p>
+								</div>
+							</button>
+						);
+					})}
+				</div>
+			</aside>
+
+			<div class="explorer-map-pane">
+				<CountyMap
+					makers={MAKERS}
+					mapId="fullscreen-county-map"
+					height="740px"
+					showControls={true}
+					fullScreenLink={false}
+				/>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.map-explorer-header {
+		background: var(--bg-deep);
+		border-bottom: 1px solid var(--border);
+		padding-block: 1.75rem;
+	}
+
+	.map-explorer-head-inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.map-explorer-head-inner h1 {
+		font-size: clamp(1.75rem, 3vw, 2.5rem);
+		margin-top: 0.3rem;
+	}
+
+	.head-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+	}
+
+	.explorer-split-wrap {
+		padding-block: 1.75rem 3.5rem;
+	}
+
+	.explorer-split {
+		display: grid;
+		grid-template-columns: 360px 1fr;
+		gap: 1.35rem;
+		align-items: start;
+	}
+
+	.explorer-sidebar {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		box-shadow: var(--shadow-sm);
+		display: flex;
+		flex-direction: column;
+		max-height: 850px;
+	}
+
+	.sidebar-search-box {
+		padding: 0.95rem 1rem;
+		background: #fdfbf8;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.sidebar-search-box input {
+		width: 100%;
+		font-family: var(--font-sans);
+		font-size: 0.88rem;
+		padding: 0.62rem 0.9rem;
+		border-radius: 999px;
+		border: 1.5px solid var(--border-strong);
+		background: #fff;
+		color: var(--ink);
+		outline: none;
+	}
+
+	.sidebar-search-box input:focus {
+		border-color: var(--rust);
+	}
+
+	.sidebar-hint {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		color: var(--muted);
+		margin-top: 0.45rem;
+	}
+
+	.sidebar-list {
+		overflow-y: auto;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.sidebar-item {
+		display: grid;
+		grid-template-columns: 80px 1fr;
+		gap: 0.75rem;
+		padding: 0.8rem 0.95rem;
+		border: none;
+		border-bottom: 1px solid var(--border);
+		background: var(--surface);
+		text-align: left;
+		cursor: pointer;
+		font-family: inherit;
+		transition: background 0.14s ease;
+	}
+
+	.sidebar-item:hover,
+	.sidebar-item.is-selected {
+		background: #fbf5ec;
+	}
+
+	.sidebar-item img {
+		width: 80px;
+		height: 62px;
+		object-fit: cover;
+		border-radius: 0.5rem;
+	}
+
+	.sidebar-item-meta {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-family: var(--font-mono);
+		font-size: 0.67rem;
+		color: var(--muted);
+		margin-bottom: 0.2rem;
+	}
+
+	.sidebar-item-text strong {
+		display: block;
+		font-family: var(--font-display);
+		font-size: 0.98rem;
+		color: var(--ink);
+		line-height: 1.2;
+		margin-bottom: 0.2rem;
+	}
+
+	.sidebar-item-text p {
+		margin: 0;
+		font-size: 0.78rem;
+		color: var(--muted);
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	@media (max-width: 1024px) {
+		.explorer-split {
+			grid-template-columns: 1fr;
+		}
+
+		.explorer-sidebar {
+			order: 2;
+			max-height: 440px;
+		}
+
+		.explorer-map-pane {
+			order: 1;
+		}
+	}
+</style>
+
+<script>
+	const search = document.getElementById("sidebar-search") as HTMLInputElement | null;
+	const items = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-sidebar-item]"));
+
+	let mapCat = "all";
+	let mapTown = "all";
+	let query = "";
+
+	function filterSidebar() {
+		items.forEach((item) => {
+			const okCat = mapCat === "all" || item.dataset.category === mapCat;
+			const okTown = mapTown === "all" || item.dataset.town === mapTown;
+			const okQ = !query || (item.dataset.search || "").includes(query);
+			item.hidden = !(okCat && okTown && okQ);
+		});
+	}
+
+	search?.addEventListener("input", () => {
+		query = search.value.trim().toLowerCase();
+		filterSidebar();
+	});
+
+	items.forEach((item) => {
+		item.addEventListener("click", () => {
+			items.forEach((i) => i.classList.remove("is-selected"));
+			item.classList.add("is-selected");
+			const slug = item.dataset.slug;
+			if (slug) {
+				window.dispatchEvent(new CustomEvent("mibc:focus-maker", { detail: { slug } }));
+			}
+		});
+	});
+
+	window.addEventListener("mibc:map-filter", ((
+		e: CustomEvent<{ category: string; town: string }>
+	) => {
+		mapCat = e.detail.category;
+		mapTown = e.detail.town;
+		filterSidebar();
+	}) as EventListener);
+</script>
