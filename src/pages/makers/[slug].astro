@@ -17,9 +17,12 @@ interface Props {
 
 const { maker } = Astro.props;
 const cat = getCategory(maker.category);
-const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-	`${maker.name} ${maker.address}`
-)}`;
+const googleMapsUrl =
+	maker.googleMapsUrl ||
+	`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+		`${maker.name} ${maker.address}`
+	)}`;
+const galleryImages = (maker.gallery && maker.gallery.length > 1 ? maker.gallery : [maker.image]).filter(Boolean);
 
 const related = MAKERS.filter(
 	(m) => m.slug !== maker.slug && (m.town === maker.town || m.category === maker.category)
@@ -66,6 +69,12 @@ const related = MAKERS.filter(
 						<span class="badge-cat" style={`background:${cat.color}`}>{cat.name}</span>
 						<span class="pill">📍 {maker.town}, Bastrop County, TX</span>
 						{maker.founded && <span class="pill">★ {maker.founded}</span>}
+						{maker.rating && (
+							<span class="pill pill-rating">
+								★ {maker.rating.toFixed(1)}
+								{maker.reviewsCount ? ` (${maker.reviewsCount.toLocaleString()} Google reviews)` : " Google Rating"}
+							</span>
+						)}
 					</div>
 					<h1>{maker.name}</h1>
 					<p class="detail-tagline">{maker.tagline}</p>
@@ -109,6 +118,26 @@ const related = MAKERS.filter(
 						))}
 					</ul>
 				</div>
+
+				{galleryImages.length > 1 && (
+					<div class="content-block">
+						<span class="eyebrow">Photo Gallery</span>
+						<h2>Scenes from {maker.name}</h2>
+						<div class="detail-gallery">
+							{galleryImages.map((imgSrc, idx) => (
+								<figure class="gallery-tile">
+									<img
+										src={imgSrc}
+										alt={`${maker.name} in ${maker.town}, Bastrop County — photo ${idx + 1}`}
+										loading="lazy"
+										width="640"
+										height="420"
+									/>
+								</figure>
+							))}
+						</div>
+					</div>
+				)}
 			</div>
 
 			<aside class="detail-sidebar">
@@ -124,6 +153,28 @@ const related = MAKERS.filter(
 							<dt>Address</dt>
 							<dd>{maker.address}</dd>
 						</div>
+						{maker.phone && (
+							<div>
+								<dt>Phone</dt>
+								<dd>
+									<a href={`tel:${maker.phone.replace(/[^+\d]/g, "")}`} class="phone-link">
+										{maker.phone}
+									</a>
+								</dd>
+							</div>
+						)}
+						{maker.openingHours && maker.openingHours.length > 0 && (
+							<div>
+								<dt>Verified Hours</dt>
+								<dd>
+									<ul class="hours-list">
+										{maker.openingHours.map((line) => (
+											<li>{line}</li>
+										))}
+									</ul>
+								</dd>
+							</div>
+						)}
 						<div>
 							<dt>Visiting Notes</dt>
 							<dd>{maker.visiting}</dd>
@@ -427,6 +478,59 @@ const related = MAKERS.filter(
 	.mono-coords {
 		font-family: var(--font-mono);
 		font-size: 0.84rem !important;
+	}
+
+	.pill-rating {
+		background: #fdf3dc;
+		border-color: #eed69c;
+		color: #7a4b0b;
+	}
+
+	.phone-link {
+		color: var(--rust);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.phone-link:hover {
+		text-decoration: underline;
+	}
+
+	.hours-list {
+		list-style: none;
+		padding: 0;
+		margin: 0.15rem 0 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.22rem;
+		font-size: 0.84rem;
+		color: var(--ink-soft);
+	}
+
+	.detail-gallery {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 1rem;
+	}
+
+	.gallery-tile {
+		margin: 0;
+		border-radius: var(--radius-md);
+		overflow: hidden;
+		border: 1px solid var(--border);
+		background: var(--bg-deep);
+		aspect-ratio: 16 / 10;
+	}
+
+	.gallery-tile img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.35s ease;
+	}
+
+	.gallery-tile:hover img {
+		transform: scale(1.04);
 	}
 
 	.info-actions {

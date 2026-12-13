@@ -65,7 +65,7 @@ const featuredMakers = MAKERS.filter((m) => m.featured);
 						height="320"
 					/>
 					<p class="hero-stamp-caption">
-						Bastrop • Elgin • Smithville • Cedar Creek • McDade • Red Rock
+						Bastrop • Elgin • Smithville • Cedar Creek • Paige • McDade • Red Rock • Rosanky
 					</p>
 				</div>
 			</div>
@@ -80,9 +80,9 @@ const featuredMakers = MAKERS.filter((m) => m.featured);
 					<span class="eyebrow">Interactive Bastrop County Atlas</span>
 					<h2>Big County Map — Every Maker &amp; Location</h2>
 					<p class="section-lead">
-						Click any color-coded pin to see photos, what's made on-site, street addresses, and
-						directions. Filter by category or jump straight to Bastrop, Elgin, Smithville, Cedar
-						Creek, McDade, or Red Rock.
+						Click any color-coded pin to see real photos, Google ratings, phone numbers, what's made
+						on-site, and directions across Bastrop, Elgin, Smithville, Cedar Creek, Paige, McDade,
+						Red Rock, and Rosanky.
 					</p>
 				</div>
 				<a href="/map" class="btn btn-pine">⤢ Open Full-Screen Map Explorer</a>
@@ -213,6 +213,15 @@ const featuredMakers = MAKERS.filter((m) => m.featured);
 					</div>
 
 					<div class="dir-status-bar">
+						<label class="sort-wrap">
+							<span class="filter-label">Sort:</span>
+							<select id="dir-sort" class="sort-select" aria-label="Sort makers">
+								<option value="featured">Featured First</option>
+								<option value="rating">Highest Rated</option>
+								<option value="reviews">Most Reviewed</option>
+								<option value="az">Name (A–Z)</option>
+							</select>
+						</label>
 						<span id="dir-result-count">Showing {MAKERS.length} of {MAKERS.length} makers</span>
 						<button type="button" id="dir-clear-btn" class="clear-btn" hidden>
 							Clear Filters
@@ -243,10 +252,11 @@ const featuredMakers = MAKERS.filter((m) => m.featured);
 			<div class="section-head">
 				<div>
 					<span class="eyebrow">County-Wide Communities</span>
-					<h2>Six Communities, One Proud County</h2>
+					<h2>Eight Communities, One Proud County</h2>
 					<p class="section-lead">
-						Every town in Bastrop County contributes its own distinct craft—from river-bottom
-						orchards and historic railroad arts districts to legendary clay kilns.
+						Every corner of Bastrop County contributes its own distinct craft—from river-bottom
+						orchards and Paige's master woodshops to historic railroad arts districts and Elgin clay
+						kilns.
 					</p>
 				</div>
 			</div>
@@ -668,11 +678,30 @@ const featuredMakers = MAKERS.filter((m) => m.featured);
 
 	.dir-status-bar {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.75rem;
 		font-family: var(--font-mono);
 		font-size: 0.76rem;
 		color: var(--muted);
+	}
+
+	.sort-wrap {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+
+	.sort-select {
+		font-family: var(--font-sans);
+		font-size: 0.8rem;
+		font-weight: 600;
+		padding: 0.34rem 0.65rem;
+		border-radius: 999px;
+		border: 1px solid var(--border-strong);
+		background: var(--bg);
+		color: var(--ink);
+		cursor: pointer;
 	}
 
 	.clear-btn {
@@ -907,6 +936,7 @@ const featuredMakers = MAKERS.filter((m) => m.featured);
 
 <script>
 	const searchInput = document.getElementById("dir-search") as HTMLInputElement | null;
+	const sortSelect = document.getElementById("dir-sort") as HTMLSelectElement | null;
 	const grid = document.getElementById("directory-grid");
 	const countEl = document.getElementById("dir-result-count");
 	const clearBtn = document.getElementById("dir-clear-btn") as HTMLButtonElement | null;
@@ -916,11 +946,39 @@ const featuredMakers = MAKERS.filter((m) => m.featured);
 	let currentCat = "all";
 	let currentTown = "all";
 	let currentQuery = "";
+	let currentSort = "featured";
 
 	const allCards = Array.from(
 		grid?.querySelectorAll<HTMLElement>("[data-maker-card]") || []
 	);
+	const originalOrder = new Map(allCards.map((c, idx) => [c, idx]));
 	const totalCount = allCards.length;
+
+	function applySort() {
+		if (!grid) return;
+		const sorted = [...allCards].sort((a, b) => {
+			if (currentSort === "rating") {
+				const rDiff = Number(b.dataset.rating || 0) - Number(a.dataset.rating || 0);
+				if (rDiff !== 0) return rDiff;
+				return Number(b.dataset.reviews || 0) - Number(a.dataset.reviews || 0);
+			}
+			if (currentSort === "reviews") {
+				return Number(b.dataset.reviews || 0) - Number(a.dataset.reviews || 0);
+			}
+			if (currentSort === "az") {
+				return (a.dataset.name || "").localeCompare(b.dataset.name || "");
+			}
+			const fDiff = Number(b.dataset.featured || 0) - Number(a.dataset.featured || 0);
+			if (fDiff !== 0) return fDiff;
+			return (originalOrder.get(a) ?? 0) - (originalOrder.get(b) ?? 0);
+		});
+		sorted.forEach((card) => grid.appendChild(card));
+	}
+
+	sortSelect?.addEventListener("change", () => {
+		currentSort = sortSelect.value || "featured";
+		applySort();
+	});
 
 	function syncDirectoryUI(emitToMap = true) {
 		let visibleCount = 0;

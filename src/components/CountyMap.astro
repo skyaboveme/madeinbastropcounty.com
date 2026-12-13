@@ -38,6 +38,10 @@ const serializedMakers = makers.map((m) => ({
 	lat: m.lat,
 	lng: m.lng,
 	image: m.image,
+	phone: m.phone || "",
+	rating: m.rating ?? null,
+	reviewsCount: m.reviewsCount ?? null,
+	googleMapsUrl: m.googleMapsUrl || "",
 	products: m.products.slice(0, 3),
 }));
 ---
@@ -272,6 +276,10 @@ const serializedMakers = makers.map((m) => ({
 		lat: number;
 		lng: number;
 		image: string;
+		phone?: string;
+		rating?: number | null;
+		reviewsCount?: number | null;
+		googleMapsUrl?: string;
 		products: string[];
 	}
 
@@ -330,9 +338,19 @@ const serializedMakers = makers.map((m) => ({
 			}
 
 			function buildPopupHtml(m: MapMaker): string {
-				const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-					`${m.name} ${m.address}`
-				)}`;
+				const mapsUrl =
+					m.googleMapsUrl ||
+					`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+						`${m.name} ${m.address}`
+					)}`;
+				const ratingHtml = m.rating
+					? `<div style="font-size:0.74rem;font-weight:700;color:#8a550c;margin:0 0 0.35rem;">★ ${m.rating.toFixed(1)}${
+							m.reviewsCount ? ` (${m.reviewsCount.toLocaleString()} reviews)` : ""
+					  }</div>`
+					: "";
+				const phoneHtml = m.phone
+					? `<p class="map-popup-addr" style="margin-top:-0.35rem;">📞 ${escapeHtml(m.phone)}</p>`
+					: "";
 				return `
 					<div class="map-popup-card">
 						<img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" class="map-popup-img" loading="lazy" />
@@ -342,11 +360,13 @@ const serializedMakers = makers.map((m) => ({
 								<span class="map-popup-town">${escapeHtml(m.town)}, TX</span>
 							</div>
 							<h3 class="map-popup-title">${escapeHtml(m.name)}</h3>
+							${ratingHtml}
 							<p class="map-popup-desc">${escapeHtml(m.tagline)}</p>
 							<p class="map-popup-addr">📍 ${escapeHtml(m.address)}</p>
+							${phoneHtml}
 							<div class="map-popup-actions">
 								<a href="/makers/${escapeHtml(m.slug)}" class="map-popup-link">View Details →</a>
-								<a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="map-popup-dir">Directions ↗</a>
+								<a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer" class="map-popup-dir">Directions ↗</a>
 							</div>
 						</div>
 					</div>

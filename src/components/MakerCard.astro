@@ -14,6 +14,7 @@ const searchBlob = [
 	maker.town,
 	cat.name,
 	maker.address,
+	maker.phone || "",
 	...maker.products,
 	...maker.highlights,
 ]
@@ -27,6 +28,10 @@ const searchBlob = [
 	data-category={maker.category}
 	data-town={maker.town}
 	data-search={searchBlob}
+	data-rating={maker.rating ?? 0}
+	data-reviews={maker.reviewsCount ?? 0}
+	data-featured={maker.featured ? "1" : "0"}
+	data-name={maker.name.toLowerCase()}
 >
 	<a href={`/makers/${maker.slug}`} class="maker-card-media" aria-label={`View ${maker.name}`}>
 		<img src={maker.image} alt={maker.imageAlt} loading="lazy" width="600" height="375" />
@@ -37,7 +42,16 @@ const searchBlob = [
 	</a>
 
 	<div class="maker-card-body">
-		{maker.founded && <div class="maker-card-meta">{maker.founded}</div>}
+		<div class="maker-card-meta-row">
+			{maker.founded && <span class="maker-card-meta">{maker.founded}</span>}
+			{maker.rating && (
+				<span class="rating-pill" title="Verified Google rating">
+					★ {maker.rating.toFixed(1)}
+					{maker.reviewsCount ? <span class="rating-count">({maker.reviewsCount.toLocaleString()})</span> : null}
+				</span>
+			)}
+		</div>
+
 		<h3 class="maker-card-title">
 			<a href={`/makers/${maker.slug}`}>{maker.name}</a>
 		</h3>
@@ -69,3 +83,38 @@ const searchBlob = [
 		</div>
 	</div>
 </article>
+
+<style>
+	.maker-card-meta-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		margin-bottom: 0.4rem;
+		min-height: 1.35rem;
+	}
+
+	.maker-card-meta-row .maker-card-meta {
+		margin-bottom: 0;
+	}
+
+	.rating-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.22rem;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: #7a4b0b;
+		background: #fdf3dc;
+		border: 1px solid #eed69c;
+		padding: 0.14rem 0.5rem;
+		border-radius: 999px;
+		white-space: nowrap;
+	}
+
+	.rating-count {
+		font-weight: 500;
+		color: #8c6a34;
+	}
+</style>

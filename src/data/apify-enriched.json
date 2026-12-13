@@ -1,0 +1,1547 @@
+{
+  "southside-market-and-barbeque": {
+    "apifyTitle": "Southside Market & Barbeque",
+    "address": "1212 US-290, Elgin, TX 78621",
+    "street": "1212 US-290",
+    "city": "Elgin",
+    "postalCode": "78621",
+    "lat": 30.349668,
+    "lng": -97.3863105,
+    "phone": "(512) 281-4650",
+    "website": "https://southsidemarket.com/pages/restaurant-locations/best-bbq-elgin-tx",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Southside%20Market%20%26%20Barbeque&query_place_id=ChIJZRfrSBrrRIYRQumVVruHm_A",
+    "rating": 4.5,
+    "reviewsCount": 4382,
+    "openingHours": [
+      "Monday: 9 AM to 8 PM",
+      "Tuesday: 9 AM to 4 PM",
+      "Wednesday: 9 AM to 8 PM",
+      "Thursday: 9 AM to 8 PM",
+      "Friday: 9 AM to 8 PM",
+      "Saturday: 9 AM to 8 PM",
+      "Sunday: 9 AM to 8 PM"
+    ],
+    "googleCategory": "Barbecue restaurant",
+    "localImages": [
+      "/images/real/southside-market-and-barbeque.jpg",
+      "/images/real/southside-market-and-barbeque-2.jpg"
+    ]
+  },
+  "meyers-elgin-smokehouse": {
+    "apifyTitle": "Meyer's Elgin Smokehouse",
+    "address": "188 US-290, Elgin, TX 78621",
+    "street": "188 US-290",
+    "city": "Elgin",
+    "postalCode": "78621",
+    "lat": 30.3368746,
+    "lng": -97.3701675,
+    "phone": "(512) 281-3331",
+    "website": "https://meyersbarbecue.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Meyer's%20Elgin%20Smokehouse&query_place_id=ChIJ04SrBRrrRIYRfJ1QrhLmjRM",
+    "rating": 4.3,
+    "reviewsCount": 3067,
+    "openingHours": [
+      "Monday: 10 AM to 8 PM",
+      "Tuesday: 10 AM to 8 PM",
+      "Wednesday: 10 AM to 8 PM",
+      "Thursday: 10 AM to 8 PM",
+      "Friday: 10 AM to 8 PM",
+      "Saturday: 10 AM to 8 PM",
+      "Sunday: 10 AM to 8 PM"
+    ],
+    "googleCategory": "Barbecue restaurant",
+    "localImages": [
+      "/images/real/meyers-elgin-smokehouse.jpg",
+      "/images/real/meyers-elgin-smokehouse-2.jpg"
+    ]
+  },
+  "berdoll-pecan-candy-and-gift": {
+    "apifyTitle": "Berdoll Pecan Candy & Gift Company",
+    "address": "2626 State Hwy 71, Cedar Creek, TX 78612",
+    "street": "2626 State Hwy 71",
+    "city": "Cedar Creek",
+    "postalCode": "78612",
+    "lat": 30.1668358,
+    "lng": -97.5110381,
+    "phone": "(512) 321-6157",
+    "website": "https://www.berdollpecanfarm.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Berdoll%20Pecan%20Candy%20%26%20Gift%20Company&query_place_id=ChIJV6OtZ7aZRIYRXV1ORQ10EnE",
+    "rating": 4.7,
+    "reviewsCount": 1591,
+    "openingHours": [
+      "Monday: 9 AM to 7 PM",
+      "Tuesday: 9 AM to 7 PM",
+      "Wednesday: 9 AM to 7 PM",
+      "Thursday: 9 AM to 7 PM",
+      "Friday: 9 AM to 7 PM",
+      "Saturday: 9 AM to 7 PM",
+      "Sunday: 9 AM to 7 PM"
+    ],
+    "googleCategory": "Store",
+    "localImages": [
+      "/images/real/berdoll-pecan-candy-and-gift.jpg",
+      "/images/real/berdoll-pecan-candy-and-gift-2.jpg"
+    ]
+  },
+  "ponderosa-farms": {
+    "apifyTitle": "Ponderosa Pecan & Dorper Sheep Farms",
+    "address": "540 Ponderosa Rd, Bastrop, TX 78602",
+    "street": "540 Ponderosa Rd",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.0423802,
+    "lng": -97.2312304,
+    "phone": "(512) 629-2105",
+    "website": "https://ponderosapecans.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ponderosa%20Pecan%20%26%20Dorper%20Sheep%20Farms&query_place_id=ChIJ5Vh103CDRIYR1IEdfg2N91E",
+    "rating": 5,
+    "reviewsCount": 4,
+    "openingHours": [
+      "Monday: 8 AM to 5 PM",
+      "Tuesday: 8 AM to 5 PM",
+      "Wednesday: 8 AM to 5 PM",
+      "Thursday: 8 AM to 5 PM",
+      "Friday: 8 AM to 5 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Farm",
+    "localImages": [
+      "/images/real/ponderosa-farms.jpg",
+      "/images/real/ponderosa-farms-2.jpg"
+    ]
+  },
+  "olde-world-bakery": {
+    "apifyTitle": "The Olde World Bakery and Café",
+    "address": "112 Main St, Smithville, TX 78957",
+    "street": "112 Main St",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.007321,
+    "lng": -97.160002,
+    "phone": "(512) 237-5659",
+    "website": "https://oldeworldbakerytx.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Olde%20World%20Bakery%20and%20Caf%C3%A9&query_place_id=ChIJgdVpAZ-BRIYRhltWt9KXpyM",
+    "rating": 4.7,
+    "reviewsCount": 339,
+    "openingHours": [
+      "Monday: 8 AM to 1:30 PM",
+      "Tuesday: 8 AM to 1:30 PM",
+      "Wednesday: 8 AM to 1:30 PM",
+      "Thursday: 8 AM to 1:30 PM",
+      "Friday: 8 AM to 1:30 PM",
+      "Saturday: 8 AM to 2 PM",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Cafe",
+    "localImages": [
+      "/images/real/olde-world-bakery.jpg",
+      "/images/real/olde-world-bakery-2.jpg"
+    ]
+  },
+  "copper-shot-distillery": {
+    "apifyTitle": "Copper Shot Distillery",
+    "address": "809 Main St, Bastrop, TX 78602",
+    "street": "809 Main St",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1091394,
+    "lng": -97.3198079,
+    "phone": "(512) 412-6414",
+    "website": "http://www.coppershotdistillery.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Copper%20Shot%20Distillery&query_place_id=ChIJWbo_hUSaRIYREFdFOSdlqSQ",
+    "rating": 4.8,
+    "reviewsCount": 467,
+    "openingHours": [
+      "Monday: 2 to 9 PM",
+      "Tuesday: 2 to 9 PM",
+      "Wednesday: 2 to 9 PM",
+      "Thursday: 2 to 9 PM",
+      "Friday: 1 to 10 PM",
+      "Saturday: 1 to 10 PM",
+      "Sunday: 12 to 5 PM"
+    ],
+    "googleCategory": "Distillery",
+    "localImages": [
+      "/images/real/copper-shot-distillery.jpg",
+      "/images/real/copper-shot-distillery-2.jpg"
+    ]
+  },
+  "602-brewing-company": {
+    "apifyTitle": "602 Brewing Company",
+    "address": "919 Main St, Bastrop, TX 78602",
+    "street": "919 Main St",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1099208,
+    "lng": -97.3198682,
+    "phone": "(512) 321-3577",
+    "website": "https://602brewing.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=602%20Brewing%20Company&query_place_id=ChIJkXGesUSaRIYRYuTWrq7szQ0",
+    "rating": 4.4,
+    "reviewsCount": 793,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: 11 AM to 10 PM",
+      "Wednesday: 11 AM to 9 PM",
+      "Thursday: 11 AM to 9 PM",
+      "Friday: 11 AM to 12 AM",
+      "Saturday: 11 AM to 12 AM",
+      "Sunday: 3 to 9 PM"
+    ],
+    "googleCategory": "Restaurant",
+    "localImages": [
+      "/images/real/602-brewing-company.jpg",
+      "/images/real/602-brewing-company-2.jpg"
+    ]
+  },
+  "smithville-brewing-company": {
+    "apifyTitle": "Smithville Brewing Company",
+    "address": "661 N W Loop 230, Smithville, TX 78957",
+    "street": "661 N W Loop 230",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.0240033,
+    "lng": -97.1642815,
+    "phone": "(512) 718-9733",
+    "website": "http://smithvillebrewing.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Smithville%20Brewing%20Company&query_place_id=ChIJr1hDeWyBRIYRn2eoTiYrvCc",
+    "rating": 4.8,
+    "reviewsCount": 148,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: 4 to 9 PM",
+      "Thursday: 4 to 9 PM",
+      "Friday: 4 to 10 PM",
+      "Saturday: 2 to 10 PM",
+      "Sunday: 1 to 7 PM"
+    ],
+    "googleCategory": "Brewery",
+    "localImages": [
+      "/images/real/smithville-brewing-company.jpg",
+      "/images/real/smithville-brewing-company-2.jpg"
+    ]
+  },
+  "yegua-creek-brewery": {
+    "apifyTitle": "Yegua Creek Brewery & Restaurant",
+    "address": "233 Edmonson Ranch Rd, McDade, TX 78650",
+    "street": "233 Edmonson Ranch Rd",
+    "city": "McDade",
+    "postalCode": "78650",
+    "lat": 30.3093461,
+    "lng": -97.1984333,
+    "phone": "(512) 844-3699",
+    "website": "https://www.yeguacreekbrewery.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Yegua%20Creek%20Brewery%20%26%20Restaurant&query_place_id=ChIJPTEu9wqNRIYRVQK18iCaiX8",
+    "rating": 4.9,
+    "reviewsCount": 32,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: Closed",
+      "Thursday: 4 to 9 PM",
+      "Friday: 4 to 9 PM",
+      "Saturday: 11 AM to 9 PM",
+      "Sunday: 11 AM to 6 PM"
+    ],
+    "googleCategory": "Restaurant",
+    "localImages": [
+      "/images/real/yegua-creek-brewery.jpg",
+      "/images/real/yegua-creek-brewery-2.jpg"
+    ]
+  },
+  "rising-sun-vineyard": {
+    "apifyTitle": "Rising Sun Vineyard",
+    "address": "233 Edmonson Ranch Rd, McDade, TX 78650",
+    "street": "233 Edmonson Ranch Rd",
+    "city": "McDade",
+    "postalCode": "78650",
+    "lat": 30.3093691,
+    "lng": -97.1987248,
+    "phone": "(512) 844-3699",
+    "website": "https://www.risingsunvineyard.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Rising%20Sun%20Vineyard&query_place_id=ChIJZ91Z_TiNRIYRoNfPwDXetaM",
+    "rating": 4.9,
+    "reviewsCount": 173,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: Closed",
+      "Thursday: 4 to 9 PM",
+      "Friday: 4 to 9 PM",
+      "Saturday: 11 AM to 9 PM",
+      "Sunday: 11 AM to 6 PM"
+    ],
+    "googleCategory": "Winery",
+    "localImages": [
+      "/images/real/rising-sun-vineyard.jpg",
+      "/images/real/rising-sun-vineyard-2.jpg"
+    ]
+  },
+  "red-rock-vineyards": {
+    "apifyTitle": "Red Rock Vineyards winery",
+    "address": "1455 Watterson Rd, Red Rock, TX 78662",
+    "street": "1455 Watterson Rd",
+    "city": "Red Rock",
+    "postalCode": "78662",
+    "lat": 29.965328,
+    "lng": -97.38736,
+    "website": "https://redrockvineyards.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Red%20Rock%20Vineyards%20winery&query_place_id=ChIJNXMs_GefRIYR6MCOcdp1osk",
+    "rating": 5,
+    "reviewsCount": 16,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: Closed",
+      "Thursday: 12 to 6 PM",
+      "Friday: 12 to 6 PM",
+      "Saturday: 12 to 6 PM",
+      "Sunday: 12 to 6 PM"
+    ],
+    "googleCategory": "Winery",
+    "localImages": [
+      "/images/real/red-rock-vineyards.jpg",
+      "/images/real/red-rock-vineyards-2.jpg"
+    ]
+  },
+  "texas-coffee-works": {
+    "apifyTitle": "Texas Coffee Works",
+    "address": "962 State Hwy 71 #103, Bastrop, TX 78602",
+    "street": "962 State Hwy 71 #103",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.0890418,
+    "lng": -97.2512316,
+    "phone": "(512) 265-8943",
+    "website": "https://texascoffeeworks.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Texas%20Coffee%20Works&query_place_id=ChIJwcPb0nmFRIYRIOI80dfMYSQ",
+    "rating": 4.8,
+    "reviewsCount": 413,
+    "openingHours": [
+      "Monday: 6 AM to 6 PM",
+      "Tuesday: 6 AM to 6 PM",
+      "Wednesday: 6 AM to 6 PM",
+      "Thursday: 6 AM to 6 PM",
+      "Friday: 6 AM to 6 PM",
+      "Saturday: 6 AM to 6 PM",
+      "Sunday: 6 AM to 6 PM"
+    ],
+    "googleCategory": "Coffee shop",
+    "localImages": [
+      "/images/real/texas-coffee-works.jpg",
+      "/images/real/texas-coffee-works-2.jpg"
+    ]
+  },
+  "bastrop-1832-and-elgin-farmers-markets": {
+    "apifyTitle": "Bastrop 1832 Farmers Market",
+    "address": "1302 Chestnut St, Bastrop, TX 78602",
+    "street": "1302 Chestnut St",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1114227,
+    "lng": -97.3121321,
+    "phone": "(512) 237-0553",
+    "website": "https://www.bastrop1832farmersmarket.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bastrop%201832%20Farmers%20Market&query_place_id=ChIJNZQXN1maRIYRWf9urwZp8qk",
+    "rating": 4.5,
+    "reviewsCount": 221,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: Closed",
+      "Thursday: Closed",
+      "Friday: Closed",
+      "Saturday: 10 AM to 2 PM",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Farmers' market",
+    "localImages": [
+      "/images/real/bastrop-1832-and-elgin-farmers-markets.jpg",
+      "/images/real/bastrop-1832-and-elgin-farmers-markets-2.jpg"
+    ]
+  },
+  "red-river-brick": {
+    "apifyTitle": "Red River Brick - Brick Plant",
+    "address": "506 US-290, Elgin, TX 78621",
+    "street": "506 US-290",
+    "city": "Elgin",
+    "postalCode": "78621",
+    "lat": 30.3297642,
+    "lng": -97.3372639,
+    "phone": "(512) 285-3366",
+    "website": "https://redriverbrick.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Red%20River%20Brick%20-%20Brick%20Plant&query_place_id=ChIJAWAmH7HsRIYRsJQtbZv1Ri8",
+    "rating": 4.7,
+    "reviewsCount": 3,
+    "googleCategory": "Brick manufacturer",
+    "localImages": []
+  },
+  "carr-lane-manufacturing": {
+    "apifyTitle": "Carr Lane Manufacturing Co.",
+    "address": "509 Innovation Wy, Elgin, TX 78621",
+    "street": "509 Innovation Wy",
+    "city": "Elgin",
+    "postalCode": "78621",
+    "lat": 30.342856,
+    "lng": -97.4004819,
+    "phone": "(314) 647-6200",
+    "website": "http://www.carrlane.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Carr%20Lane%20Manufacturing%20Co.&query_place_id=ChIJEaxl1crJRIYRN9PNiWdQg_w",
+    "rating": 5,
+    "reviewsCount": 1,
+    "googleCategory": "Manufacturer",
+    "localImages": [
+      "/images/real/carr-lane-manufacturing.jpg",
+      "/images/real/carr-lane-manufacturing-2.jpg"
+    ]
+  },
+  "yerico-and-sykes-manufacturing": {
+    "apifyTitle": "Yerico Manufacturing Inc",
+    "address": "619 Mogonye Ln, Elgin, TX 78621",
+    "street": "619 Mogonye Ln",
+    "city": "Elgin",
+    "postalCode": "78621",
+    "lat": 30.3612136,
+    "lng": -97.3769149,
+    "phone": "(512) 285-3444",
+    "website": "https://www.yericomfg.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Yerico%20Manufacturing%20Inc&query_place_id=ChIJHydjhgvrRIYRspYp3y5rqWY",
+    "rating": 4.5,
+    "reviewsCount": 8,
+    "googleCategory": "Manufacturer",
+    "localImages": [
+      "/images/real/yerico-and-sykes-manufacturing.jpg",
+      "/images/real/yerico-and-sykes-manufacturing-2.jpg"
+    ]
+  },
+  "spiradrill": {
+    "apifyTitle": "Spiradrill",
+    "address": "112 FM 153, Smithville, TX 78957",
+    "street": "112 FM 153",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.0360928,
+    "lng": -97.1641552,
+    "phone": "(512) 237-4140",
+    "website": "https://spiradrill.net/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Spiradrill&query_place_id=ChIJ4S8PvEOBRIYRtp6sX5C7tWQ",
+    "rating": 5,
+    "reviewsCount": 2,
+    "openingHours": [
+      "Monday: 7:30 AM to 4 PM",
+      "Tuesday: 7:30 AM to 4 PM",
+      "Wednesday: 7:30 AM to 4 PM",
+      "Thursday: 7:30 AM to 4 PM",
+      "Friday: 7:30 AM to 4 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Machining manufacturer",
+    "localImages": [
+      "/images/real/spiradrill.jpg",
+      "/images/real/spiradrill-2.jpg"
+    ]
+  },
+  "ls-electric-america": {
+    "apifyTitle": "LS ELECTRIC America Bastrop Campus",
+    "address": "409 Technology Dr, Bastrop, TX 78602",
+    "street": "409 Technology Dr",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.0957893,
+    "lng": -97.3119929,
+    "phone": "(800) 891-2941",
+    "website": "https://www.lselectricamerica.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=LS%20ELECTRIC%20America%20Bastrop%20Campus&query_place_id=ChIJ355ZdTabRIYRwKLrKLvCI6w",
+    "rating": 4.4,
+    "reviewsCount": 10,
+    "openingHours": [
+      "Monday: 8:30 AM to 5:30 PM",
+      "Tuesday: 8:30 AM to 5:30 PM",
+      "Wednesday: 8:30 AM to 5:30 PM",
+      "Thursday: 8:30 AM to 5:30 PM",
+      "Friday: 8:30 AM to 5:30 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Corporate office",
+    "localImages": [
+      "/images/real/ls-electric-america.jpg",
+      "/images/real/ls-electric-america-2.jpg"
+    ]
+  },
+  "spacex-starlink-bastrop": {
+    "apifyTitle": "Starlink",
+    "address": "858 FM1209, Bastrop, TX 78602",
+    "street": "858 FM1209",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1564913,
+    "lng": -97.4073668,
+    "phone": "(866) 606-5103",
+    "website": "http://www.starlink.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Starlink&query_place_id=ChIJ19OmWu2XRIYRZx5vDbE_jN0",
+    "rating": 3.3,
+    "reviewsCount": 159,
+    "openingHours": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+    ],
+    "googleCategory": "Satellite communication service",
+    "localImages": [
+      "/images/real/spacex-starlink-bastrop.jpg",
+      "/images/real/spacex-starlink-bastrop-2.jpg"
+    ]
+  },
+  "the-boring-company": {
+    "apifyTitle": "The Boring Company",
+    "address": "130 Walker-Watson Rd, Bastrop, TX 78602",
+    "street": "130 Walker-Watson Rd",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1547913,
+    "lng": -97.4047884,
+    "website": "https://www.boringcompany.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Boring%20Company&query_place_id=ChIJhaB7eQCXRIYR3myA4Y86YZc",
+    "rating": 4.2,
+    "reviewsCount": 6,
+    "googleCategory": "Construction company",
+    "localImages": [
+      "/images/real/the-boring-company.jpg",
+      "/images/real/the-boring-company-2.jpg"
+    ]
+  },
+  "texas-boot-company": {
+    "apifyTitle": "The Texas Boot Company",
+    "address": "733 Old Austin Hwy, Bastrop, TX 78602",
+    "street": "733 Old Austin Hwy",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1113085,
+    "lng": -97.3432184,
+    "phone": "(512) 332-0865",
+    "website": "http://texasbootcompany.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20Texas%20Boot%20Company&query_place_id=ChIJA6e-bCOaRIYRyFB8xOOUTTk",
+    "rating": 4.3,
+    "reviewsCount": 663,
+    "openingHours": [
+      "Monday: 10 AM to 8 PM",
+      "Tuesday: 10 AM to 8 PM",
+      "Wednesday: 10 AM to 8 PM",
+      "Thursday: 10 AM to 8 PM",
+      "Friday: 10 AM to 8 PM",
+      "Saturday: 10 AM to 8 PM",
+      "Sunday: 11 AM to 6 PM"
+    ],
+    "googleCategory": "Boot store",
+    "localImages": [
+      "/images/real/texas-boot-company.jpg",
+      "/images/real/texas-boot-company-2.jpg"
+    ]
+  },
+  "lost-pines-art-center": {
+    "apifyTitle": "Lost Pines Art Center",
+    "address": "1204 Chestnut St, Bastrop, TX 78602",
+    "street": "1204 Chestnut St",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1109789,
+    "lng": -97.3135162,
+    "phone": "(512) 321-8055",
+    "website": "http://www.lostpinesartcenter.org/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Lost%20Pines%20Art%20Center&query_place_id=ChIJ62SXulUqXxQR8_7GHGKU3CE",
+    "rating": 4.6,
+    "reviewsCount": 94,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: 9 AM to 4 PM",
+      "Thursday: 9 AM to 4 PM",
+      "Friday: 9 AM to 4 PM",
+      "Saturday: 11 AM to 5 PM",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Art center",
+    "localImages": [
+      "/images/real/lost-pines-art-center.jpg",
+      "/images/real/lost-pines-art-center-2.jpg"
+    ]
+  },
+  "mary-nichols-art-center-lpaa": {
+    "apifyTitle": "Mary Nichols Art Center",
+    "address": "301 Burleson St, Smithville, TX 78957",
+    "street": "301 Burleson St",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.007477,
+    "lng": -97.1568396,
+    "website": "http://lostpinesartisansalliance.org/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Mary%20Nichols%20Art%20Center&query_place_id=ChIJdU2GzaGBRIYRSnJY6gGnSGk",
+    "rating": 4,
+    "reviewsCount": 4,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: Closed",
+      "Thursday: Closed",
+      "Friday: 10 AM to 5 PM",
+      "Saturday: 10 AM to 5 PM",
+      "Sunday: 1:30 to 5 PM"
+    ],
+    "googleCategory": "Art center",
+    "localImages": [
+      "/images/real/mary-nichols-art-center-lpaa.jpg",
+      "/images/real/mary-nichols-art-center-lpaa-2.jpg"
+    ]
+  },
+  "mosaic-art-and-home": {
+    "apifyTitle": "Mosaic Art & Home",
+    "address": "218 Main St, Smithville, TX 78957",
+    "street": "218 Main St",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.008305,
+    "lng": -97.159479,
+    "phone": "(512) 694-8935",
+    "website": "https://mosaicartandhomesmithville.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Mosaic%20Art%20%26%20Home&query_place_id=ChIJ0dFWpZ-BRIYReQ6lgg4z-B4",
+    "rating": 5,
+    "reviewsCount": 35,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: Closed",
+      "Thursday: 10 AM to 5 PM",
+      "Friday: 10 AM to 5 PM",
+      "Saturday: 10 AM to 5 PM",
+      "Sunday: 12 to 5 PM"
+    ],
+    "googleCategory": "Art gallery",
+    "localImages": [
+      "/images/real/mosaic-art-and-home.jpg",
+      "/images/real/mosaic-art-and-home-2.jpg"
+    ]
+  },
+  "spiderwood-studios": {
+    "apifyTitle": "Spiderwood Studios",
+    "address": "140 Utley Rd, Elgin, TX 78621",
+    "street": "140 Utley Rd",
+    "city": "Elgin",
+    "postalCode": "78621",
+    "lat": 30.1947822,
+    "lng": -97.4295425,
+    "phone": "(512) 332-0060",
+    "website": "https://spiderwoodstudios969.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Spiderwood%20Studios&query_place_id=ChIJkTofXDuXRIYReovWssQquwQ",
+    "rating": 5,
+    "reviewsCount": 10,
+    "openingHours": [
+      "Monday: 9 AM to 5 PM",
+      "Tuesday: 9 AM to 5 PM",
+      "Wednesday: 9 AM to 5 PM",
+      "Thursday: 9 AM to 5 PM",
+      "Friday: 9 AM to 5 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Movie studio",
+    "localImages": [
+      "/images/real/spiderwood-studios.jpg",
+      "/images/real/spiderwood-studios-2.jpg"
+    ]
+  },
+  "store-house-market-and-eatery": {
+    "apifyTitle": "Store House Market & Eatery",
+    "address": "813 Main St, Bastrop, TX 78602",
+    "street": "813 Main St",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1092512,
+    "lng": -97.3198079,
+    "phone": "(512) 412-6114",
+    "website": "https://storehousebastrop.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Store%20House%20Market%20%26%20Eatery&query_place_id=ChIJ__9QyESaRIYRM0zJeyyGzzw",
+    "rating": 4.6,
+    "reviewsCount": 353,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: 10 AM to 3 PM, 5 to 10 PM",
+      "Thursday: 10 AM to 3 PM, 5 to 10 PM",
+      "Friday: 10 AM to 3 PM, 5 to 10 PM",
+      "Saturday: 10 AM to 3 PM, 5 to 10 PM",
+      "Sunday: 10 AM to 3 PM"
+    ],
+    "googleCategory": "New American restaurant",
+    "localImages": [
+      "/images/real/store-house-market-and-eatery.jpg",
+      "/images/real/store-house-market-and-eatery-2.jpg"
+    ]
+  },
+  "elgin-farmers-market": {
+    "apifyTitle": "Elgin Farmers' Market",
+    "address": "109 Depot St, Elgin, TX 78621",
+    "street": "109 Depot St",
+    "city": "Elgin",
+    "postalCode": "78621",
+    "lat": 30.3472542,
+    "lng": -97.3708146,
+    "website": "https://www.elginfarmersmarket.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Elgin%20Farmers'%20Market&query_place_id=ChIJM1sOC2vrRIYRGroW4_WI4MY",
+    "rating": 4.3,
+    "reviewsCount": 12,
+    "googleCategory": "Market",
+    "localImages": [
+      "/images/real/elgin-farmers-market.jpg",
+      "/images/real/elgin-farmers-market-2.jpg"
+    ]
+  },
+  "smithville-sunday-market": {
+    "apifyTitle": "Sunday Market",
+    "address": "100 NW 1st St, Smithville, TX 78957",
+    "street": "100 NW 1st St",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.0067064,
+    "lng": -97.16095,
+    "website": "https://smithvillemarket.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sunday%20Market&query_place_id=ChIJcbb074CBRIYR1SpteMrJzbo",
+    "rating": 5,
+    "reviewsCount": 3,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: Closed",
+      "Thursday: Closed",
+      "Friday: Closed",
+      "Saturday: Closed",
+      "Sunday: 10 AM to 1 PM"
+    ],
+    "googleCategory": "Farmers' market",
+    "localImages": [
+      "/images/real/smithville-sunday-market.jpg",
+      "/images/real/smithville-sunday-market-2.jpg"
+    ]
+  },
+  "eden-east-farm": {
+    "apifyTitle": "Eden East Farm",
+    "address": "1910 Main St, Bastrop, TX 78602",
+    "street": "1910 Main St",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1224175,
+    "lng": -97.3205392,
+    "website": "http://www.edeneastaustin.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Eden%20East%20Farm&query_place_id=ChIJXR48spSbRIYR4DsDuBIbn7A",
+    "rating": 5,
+    "reviewsCount": 31,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: 9 AM to 1 PM",
+      "Thursday: Closed",
+      "Friday: Closed",
+      "Saturday: 9 AM to 1 PM",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Grocery store",
+    "localImages": [
+      "/images/real/eden-east-farm.jpg",
+      "/images/real/eden-east-farm-2.jpg"
+    ]
+  },
+  "omis-blackberry-farm": {
+    "apifyTitle": "Omi's Blackberry Farm",
+    "address": "2548 TX-21, Paige, TX 78659",
+    "street": "2548 TX-21",
+    "city": "Paige",
+    "postalCode": "78659",
+    "lat": 30.2161521,
+    "lng": -97.1382522,
+    "website": "http://www.omisblackberryfarm.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Omi's%20Blackberry%20Farm&query_place_id=ChIJ4wVh0bqJRIYR-UX8h9Oe6Eg",
+    "rating": 5,
+    "reviewsCount": 32,
+    "googleCategory": "Pick your own farm produce",
+    "localImages": [
+      "/images/real/omis-blackberry-farm.jpg",
+      "/images/real/omis-blackberry-farm-2.jpg"
+    ]
+  },
+  "iron-bottom-ranch": {
+    "apifyTitle": "Iron Bottom Ranch",
+    "address": "1655 Gotier Trace Rd, Paige, TX 78659",
+    "street": "1655 Gotier Trace Rd",
+    "city": "Paige",
+    "postalCode": "78659",
+    "lat": 30.1337224,
+    "lng": -97.1292957,
+    "phone": "(512) 924-4266",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Iron%20Bottom%20Ranch&query_place_id=ChIJTeycLcaHRIYRBZTRorAcgVY",
+    "rating": 5,
+    "reviewsCount": 4,
+    "googleCategory": "Cattle farm",
+    "localImages": [
+      "/images/real/iron-bottom-ranch.jpg",
+      "/images/real/iron-bottom-ranch-2.jpg"
+    ]
+  },
+  "weathered-barn-rosanky": {
+    "apifyTitle": "Weathered Barn",
+    "address": "1797 Jeddo Rd, Rosanky, TX 78953",
+    "street": "1797 Jeddo Rd",
+    "city": "Rosanky",
+    "postalCode": "78953",
+    "lat": 29.8235935,
+    "lng": -97.307213,
+    "website": "https://www.weatheredbarntx.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Weathered%20Barn&query_place_id=ChIJ67IxLzJlQ4YRoEhS5ZyMM00",
+    "googleCategory": "Honey farm",
+    "localImages": []
+  },
+  "maxines-cafe-and-bakery": {
+    "apifyTitle": "Maxine's Cafe & Bakery",
+    "address": "905 Main St, Bastrop, TX 78602",
+    "street": "905 Main St",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1096509,
+    "lng": -97.3197773,
+    "phone": "(512) 303-0919",
+    "website": "http://www.maxinescafe.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Maxine's%20Cafe%20%26%20Bakery&query_place_id=ChIJk45lt0SaRIYRAKgja4t1vDs",
+    "rating": 4.5,
+    "reviewsCount": 2874,
+    "openingHours": [
+      "Monday: 7 AM to 3 PM",
+      "Tuesday: 7 AM to 3 PM",
+      "Wednesday: 7 AM to 3 PM",
+      "Thursday: 7 AM to 3 PM",
+      "Friday: 7 AM to 3 PM",
+      "Saturday: 7 AM to 3 PM",
+      "Sunday: 7 AM to 3 PM"
+    ],
+    "googleCategory": "American restaurant",
+    "localImages": [
+      "/images/real/maxines-cafe-and-bakery.jpg",
+      "/images/real/maxines-cafe-and-bakery-2.jpg"
+    ]
+  },
+  "coffee-greeks-haven-pastries": {
+    "apifyTitle": "Coffee Greeks",
+    "address": "1020 Main St Ste 2, Bastrop, TX 78602",
+    "street": "1020 Main St Ste 2",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1111688,
+    "lng": -97.3202851,
+    "phone": "(737) 877-2861",
+    "website": "https://www.thehavengreekpastries.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Coffee%20Greeks&query_place_id=ChIJAfiy7GGbRIYRng0yzMzMgkg",
+    "rating": 4.8,
+    "reviewsCount": 112,
+    "openingHours": [
+      "Monday: 8:30 AM to 3 PM",
+      "Tuesday: 8:30 AM to 3 PM",
+      "Wednesday: 8:30 AM to 7 PM",
+      "Thursday: 8:30 AM to 7 PM",
+      "Friday: 8:30 AM to 7 PM",
+      "Saturday: 8:30 AM to 6 PM",
+      "Sunday: 8:30 AM to 5 PM"
+    ],
+    "googleCategory": "Coffee shop",
+    "localImages": [
+      "/images/real/coffee-greeks-haven-pastries.jpg",
+      "/images/real/coffee-greeks-haven-pastries-2.jpg"
+    ]
+  },
+  "bone-spirits-distillery": {
+    "apifyTitle": "Bone Spirits LLC",
+    "address": "802 NE 1st St, Smithville, TX 78957",
+    "street": "802 NE 1st St",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.003579,
+    "lng": -97.153681,
+    "website": "http://bonespirits.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bone%20Spirits%20LLC&query_place_id=ChIJUXl7v6OBRIYRWECyPTRqQIw",
+    "rating": 4.7,
+    "reviewsCount": 57,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: Closed",
+      "Thursday: 12 AM to 5 PM",
+      "Friday: 12 AM to 5 PM",
+      "Saturday: 12 AM to 5 PM",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Alcoholic beverage wholesaler",
+    "localImages": [
+      "/images/real/bone-spirits-distillery.jpg",
+      "/images/real/bone-spirits-distillery-2.jpg"
+    ]
+  },
+  "thorins-mead-paige": {
+    "apifyTitle": "Thorin Viking Brands",
+    "address": "2030 FM2104 Building B, Paige, TX 78659",
+    "street": "2030 FM2104 Building B",
+    "city": "Paige",
+    "postalCode": "78659",
+    "lat": 30.1708559,
+    "lng": -97.0929783,
+    "phone": "(281) 757-4339",
+    "website": "http://www.thorinsmead.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Thorin%20Viking%20Brands&query_place_id=ChIJd0BNJuFjRIYREqlPQjgFIuw",
+    "rating": 5,
+    "reviewsCount": 2,
+    "googleCategory": "Winery",
+    "localImages": [
+      "/images/real/thorins-mead-paige.jpg",
+      "/images/real/thorins-mead-paige-2.jpg"
+    ]
+  },
+  "frontier-cellars-smithville": {
+    "apifyTitle": "Frontier Cellars",
+    "address": "157 Hector Rd, Smithville, TX 78957",
+    "street": "157 Hector Rd",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.0548833,
+    "lng": -97.1051109,
+    "phone": "(516) 697-8100",
+    "website": "http://www.frontiercellars.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Frontier%20Cellars&query_place_id=ChIJC0zEKu-BRIYRD4ABdgZrDUQ",
+    "rating": 5,
+    "reviewsCount": 8,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: Closed",
+      "Thursday: Closed",
+      "Friday: 11 AM to 6 PM",
+      "Saturday: 11 AM to 6 PM",
+      "Sunday: 11 AM to 6 PM"
+    ],
+    "googleCategory": "Winery",
+    "localImages": [
+      "/images/real/frontier-cellars-smithville.jpg",
+      "/images/real/frontier-cellars-smithville-2.jpg"
+    ]
+  },
+  "genius-liquids-distillery": {
+    "apifyTitle": "Genius Liquids Distillery",
+    "address": "704 State Hwy 71 Ste d 300, Bastrop, TX 78602",
+    "street": "704 State Hwy 71 Ste d 300",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1124643,
+    "lng": -97.3695813,
+    "website": "http://www.geniusliquids.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Genius%20Liquids%20Distillery&query_place_id=ChIJh3n3VZq0RIYRdcbc1IMOz8I",
+    "rating": 5,
+    "reviewsCount": 2,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: Closed",
+      "Thursday: Closed",
+      "Friday: Closed",
+      "Saturday: 1 to 2:30 PM, 3 to 4:30 PM",
+      "Sunday: 1 to 2:30 PM, 3 to 4:30 PM"
+    ],
+    "googleCategory": "Manufacturer",
+    "localImages": [
+      "/images/real/genius-liquids-distillery.jpg",
+      "/images/real/genius-liquids-distillery-2.jpg"
+    ]
+  },
+  "austin-roasting-company": {
+    "apifyTitle": "Austin Roasting Company",
+    "address": "962 State Hwy 71 Bldg 3, Bastrop, TX 78602",
+    "street": "962 State Hwy 71 Bldg 3",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.0890256,
+    "lng": -97.2512896,
+    "phone": "(512) 751-2272",
+    "website": "http://www.austinroastingcompany.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Austin%20Roasting%20Company&query_place_id=ChIJhzmI8pOFRIYRhyB0LZ-gQxc",
+    "rating": 5,
+    "reviewsCount": 2,
+    "googleCategory": "Wholesaler",
+    "localImages": [
+      "/images/real/austin-roasting-company.jpg",
+      "/images/real/austin-roasting-company-2.jpg"
+    ]
+  },
+  "lo-fi-coffee-house-elgin": {
+    "apifyTitle": "Lo-Fi Coffee House & Studio",
+    "address": "109 A, Central Ave, Elgin, TX 78621",
+    "street": "109 A, Central Ave",
+    "city": "Elgin",
+    "postalCode": "78621",
+    "lat": 30.3464919,
+    "lng": -97.3704257,
+    "phone": "(512) 285-6055",
+    "website": "https://www.loficoffeehouse.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Lo-Fi%20Coffee%20House%20%26%20Studio&query_place_id=ChIJXxjBAP_rRIYRDrjl5p0cqgU",
+    "rating": 4.9,
+    "reviewsCount": 181,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: 7 AM to 2 PM",
+      "Thursday: 7 AM to 2 PM",
+      "Friday: 7 AM to 2 PM",
+      "Saturday: 7 AM to 2 PM",
+      "Sunday: 7 AM to 2 PM"
+    ],
+    "googleCategory": "Coffee shop",
+    "localImages": [
+      "/images/real/lo-fi-coffee-house-elgin.jpg",
+      "/images/real/lo-fi-coffee-house-elgin-2.jpg"
+    ]
+  },
+  "iron-bridge-icehouse": {
+    "apifyTitle": "Iron Bridge Icehouse",
+    "address": "601 Chestnut St #E, Bastrop, TX 78602",
+    "street": "601 Chestnut St #E",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1100221,
+    "lng": -97.3210999,
+    "website": "http://www.ironbridgeicehouse.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Iron%20Bridge%20Icehouse&query_place_id=ChIJKUTGAW-bRIYRwtH_83lYfYI",
+    "rating": 4.8,
+    "reviewsCount": 8,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: Closed",
+      "Thursday: Closed",
+      "Friday: Closed",
+      "Saturday: 5 to 9 PM",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Brewery",
+    "localImages": [
+      "/images/real/iron-bridge-icehouse.jpg",
+      "/images/real/iron-bridge-icehouse-2.jpg"
+    ]
+  },
+  "pyrology-foundry": {
+    "apifyTitle": "Pyrology",
+    "address": "405 Jackson St, Bastrop, TX 78602",
+    "street": "405 Jackson St",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.0975774,
+    "lng": -97.3077109,
+    "phone": "(512) 321-7868",
+    "website": "https://pyrology.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Pyrology&query_place_id=ChIJmc--c_-aRIYReYdXmd2pyrw",
+    "rating": 4.2,
+    "reviewsCount": 9,
+    "openingHours": [
+      "Monday: 9 AM to 5 PM",
+      "Tuesday: 9 AM to 5 PM",
+      "Wednesday: 9 AM to 5 PM",
+      "Thursday: 9 AM to 5 PM",
+      "Friday: Closed",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Foundry",
+    "localImages": [
+      "/images/real/pyrology-foundry.jpg",
+      "/images/real/pyrology-foundry-2.jpg"
+    ]
+  },
+  "berdoll-sawmill": {
+    "apifyTitle": "Berdoll Sawmill",
+    "address": "4754 FM535, Cedar Creek, TX 78612",
+    "street": "4754 FM535",
+    "city": "Cedar Creek",
+    "postalCode": "78612",
+    "lat": 30.039755,
+    "lng": -97.4580981,
+    "phone": "(512) 629-3625",
+    "website": "https://berdollsawmill.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Berdoll%20Sawmill&query_place_id=ChIJXS2tMfWhRIYR1bjt0q-EaEU",
+    "rating": 4.9,
+    "reviewsCount": 60,
+    "openingHours": [
+      "Monday: 8 AM to 5 PM",
+      "Tuesday: 8 AM to 5 PM",
+      "Wednesday: 8 AM to 5 PM",
+      "Thursday: 8 AM to 5 PM",
+      "Friday: 8 AM to 5 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Wood supplier",
+    "localImages": [
+      "/images/real/berdoll-sawmill.jpg",
+      "/images/real/berdoll-sawmill-2.jpg"
+    ]
+  },
+  "wampler-manufacturing": {
+    "apifyTitle": "Wampler Manufacturing LTD",
+    "address": "1416 Texas North #95, Bastrop, TX 78602",
+    "street": "1416 Texas North #95",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1988233,
+    "lng": -97.3150032,
+    "phone": "(512) 321-2916",
+    "website": "http://www.wamplermfg.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Wampler%20Manufacturing%20LTD&query_place_id=ChIJi4onduaaRIYRnKURytMT3B4",
+    "rating": 4.8,
+    "reviewsCount": 33,
+    "openingHours": [
+      "Monday: 8 AM to 5 PM",
+      "Tuesday: 8 AM to 5 PM",
+      "Wednesday: 8 AM to 5 PM",
+      "Thursday: 8 AM to 5 PM",
+      "Friday: 8 AM to 5 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Saw mill",
+    "localImages": [
+      "/images/real/wampler-manufacturing.jpg",
+      "/images/real/wampler-manufacturing-2.jpg"
+    ]
+  },
+  "hahn-and-hahn-sawmill": {
+    "apifyTitle": "Hahn & Hahn Sawmill and Woodworking",
+    "address": "510 Wilhelm Way, Red Rock, TX 78662",
+    "street": "510 Wilhelm Way",
+    "city": "Red Rock",
+    "postalCode": "78662",
+    "lat": 29.9694746,
+    "lng": -97.3495256,
+    "phone": "(512) 321-7860",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Hahn%20%26%20Hahn%20Sawmill%20and%20Woodworking&query_place_id=ChIJoetCvOOdRIYRknvMjmX1T2E",
+    "rating": 4.5,
+    "reviewsCount": 11,
+    "openingHours": [
+      "Monday: 8 AM to 5 PM",
+      "Tuesday: 8 AM to 5 PM",
+      "Wednesday: 8 AM to 5 PM",
+      "Thursday: 8 AM to 5 PM",
+      "Friday: 8 AM to 12 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Woodworker",
+    "localImages": [
+      "/images/real/hahn-and-hahn-sawmill.jpg",
+      "/images/real/hahn-and-hahn-sawmill-2.jpg"
+    ]
+  },
+  "parabellum-research": {
+    "apifyTitle": "Parabellum Research LLC",
+    "address": "1030 State Hwy 71, Bastrop, TX 78602",
+    "street": "1030 State Hwy 71",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.0864243,
+    "lng": -97.2468398,
+    "phone": "(512) 668-4351",
+    "website": "https://www.pbrammo.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Parabellum%20Research%20LLC&query_place_id=ChIJzWqMRKSsRIYRDC2eelQOdgw",
+    "rating": 4.7,
+    "reviewsCount": 18,
+    "openingHours": [
+      "Monday: 10 AM to 4 PM",
+      "Tuesday: 10 AM to 4 PM",
+      "Wednesday: 10 AM to 4 PM",
+      "Thursday: 10 AM to 4 PM",
+      "Friday: 10 AM to 4 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Ammunition supplier",
+    "localImages": [
+      "/images/real/parabellum-research.jpg",
+      "/images/real/parabellum-research-2.jpg"
+    ]
+  },
+  "american-cnc-manufacturing": {
+    "apifyTitle": "americancncmfg",
+    "address": "1140 State Hwy 71, Smithville, TX 78957",
+    "street": "1140 State Hwy 71",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.0638563,
+    "lng": -97.2125581,
+    "phone": "(512) 796-1364",
+    "website": "http://www.americancncmfg.net/contact-us",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=americancncmfg&query_place_id=ChIJm74Ev3qERIYRIu-EvIViDZE",
+    "googleCategory": "Machining manufacturer",
+    "localImages": [
+      "/images/real/american-cnc-manufacturing.jpg",
+      "/images/real/american-cnc-manufacturing-2.jpg"
+    ]
+  },
+  "kh-fabricators": {
+    "apifyTitle": "K & H Fabricators",
+    "address": "1100 NE 1st St, Smithville, TX 78957",
+    "street": "1100 NE 1st St",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.0134125,
+    "lng": -97.1293438,
+    "phone": "(512) 237-5020",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=K%20%26%20H%20Fabricators&query_place_id=ChIJzc7HYKSBRIYRCpqfNwK6jfA",
+    "rating": 5,
+    "reviewsCount": 1,
+    "googleCategory": "Steel fabricator",
+    "localImages": [
+      "/images/real/kh-fabricators.jpg",
+      "/images/real/kh-fabricators-2.jpg"
+    ]
+  },
+  "beinc-custom-cabinetry": {
+    "apifyTitle": "BEINC Custom Cabinetry",
+    "address": "403 Cottletown Rd, Smithville, TX 78957",
+    "street": "403 Cottletown Rd",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.0775756,
+    "lng": -97.2001806,
+    "phone": "(512) 800-9275",
+    "website": "http://beinccabi.net/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=BEINC%20Custom%20Cabinetry&query_place_id=ChIJz5T8DIC7RIYR0VkbDRkT1-o",
+    "rating": 4.9,
+    "reviewsCount": 97,
+    "openingHours": [
+      "Monday: 6 AM to 3:30 PM",
+      "Tuesday: 6 AM to 3:30 PM",
+      "Wednesday: 6 AM to 3 PM",
+      "Thursday: 6 AM to 3:30 PM",
+      "Friday: 6 AM to 3:30 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Cabinet maker",
+    "localImages": [
+      "/images/real/beinc-custom-cabinetry.jpg",
+      "/images/real/beinc-custom-cabinetry-2.jpg"
+    ]
+  },
+  "coleman-millworks-cabinets": {
+    "apifyTitle": "Coleman Millworks & Custom Cabinets",
+    "address": "265 Paint Creek S Rd, Paige, TX 78659",
+    "street": "265 Paint Creek S Rd",
+    "city": "Paige",
+    "postalCode": "78659",
+    "lat": 30.2259474,
+    "lng": -97.1453839,
+    "phone": "(512) 799-1141",
+    "website": "http://www.colemanmillworks.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Coleman%20Millworks%20%26%20Custom%20Cabinets&query_place_id=ChIJBZIF6XGJRIYRyJQyBgLk4hM",
+    "rating": 5,
+    "reviewsCount": 16,
+    "openingHours": [
+      "Monday: 8 AM to 6 PM",
+      "Tuesday: 8 AM to 6 PM",
+      "Wednesday: 8 AM to 6 PM",
+      "Thursday: 8 AM to 6 PM",
+      "Friday: 8 AM to 6 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Cabinet maker",
+    "localImages": [
+      "/images/real/coleman-millworks-cabinets.jpg",
+      "/images/real/coleman-millworks-cabinets-2.jpg"
+    ]
+  },
+  "steve-tull-european-cabinetry": {
+    "apifyTitle": "Steve Tull European Cabinetry",
+    "address": "129 Barras Rd, Paige, TX 78659",
+    "street": "129 Barras Rd",
+    "city": "Paige",
+    "postalCode": "78659",
+    "lat": 30.1392785,
+    "lng": -97.1818676,
+    "phone": "(512) 496-9932",
+    "website": "https://stevetull.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Steve%20Tull%20European%20Cabinetry&query_place_id=ChIJq3ZJtf2FRIYRTr3Y0m8-cz4",
+    "rating": 5,
+    "reviewsCount": 16,
+    "openingHours": [
+      "Monday: 8 AM to 5 PM",
+      "Tuesday: 8 AM to 5 PM",
+      "Wednesday: 8 AM to 5 PM",
+      "Thursday: 8 AM to 5 PM",
+      "Friday: 8 AM to 5 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Cabinet maker",
+    "localImages": [
+      "/images/real/steve-tull-european-cabinetry.jpg",
+      "/images/real/steve-tull-european-cabinetry-2.jpg"
+    ]
+  },
+  "ky-cabinets-bastrop": {
+    "apifyTitle": "KY Cabinets LLC",
+    "address": "302 Industrial Blvd, Bastrop, TX 78602",
+    "street": "302 Industrial Blvd",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1066733,
+    "lng": -97.2893929,
+    "phone": "(512) 839-9921",
+    "website": "https://ky-cabinets.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=KY%20Cabinets%20LLC&query_place_id=ChIJqWAxM8abRIYReRuGUOXTXc0",
+    "rating": 5,
+    "reviewsCount": 21,
+    "openingHours": [
+      "Monday: 7:30 AM to 3:30 PM",
+      "Tuesday: 7:30 AM to 3:30 PM",
+      "Wednesday: 7:30 AM to 3:30 PM",
+      "Thursday: 7:30 AM to 3:30 PM",
+      "Friday: 7:30 AM to 3:30 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Cabinet maker",
+    "localImages": [
+      "/images/real/ky-cabinets-bastrop.jpg",
+      "/images/real/ky-cabinets-bastrop-2.jpg"
+    ]
+  },
+  "waterloo-woodworks": {
+    "apifyTitle": "Waterloo Woodworks",
+    "address": "476 Walter Hoffman Rd, Cedar Creek, TX 78612",
+    "street": "476 Walter Hoffman Rd",
+    "city": "Cedar Creek",
+    "postalCode": "78612",
+    "lat": 30.0849596,
+    "lng": -97.4200932,
+    "phone": "(512) 321-3079",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Waterloo%20Woodworks&query_place_id=ChIJ_40Fs4uYRIYRAkpo0k8uM_g",
+    "rating": 5,
+    "reviewsCount": 8,
+    "openingHours": [
+      "Monday: 8 AM to 5 PM",
+      "Tuesday: 8 AM to 5 PM",
+      "Wednesday: 8 AM to 5 PM",
+      "Thursday: 8 AM to 5 PM",
+      "Friday: 8 AM to 5 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Cabinet maker",
+    "localImages": [
+      "/images/real/waterloo-woodworks.jpg",
+      "/images/real/waterloo-woodworks-2.jpg"
+    ]
+  },
+  "innosaw-smithville": {
+    "apifyTitle": "INNOSAW",
+    "address": "105 Ramona St, Smithville, TX 78957",
+    "street": "105 Ramona St",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.0078232,
+    "lng": -97.161476,
+    "phone": "(737) 444-8004",
+    "website": "http://www.innosaw.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=INNOSAW&query_place_id=ChIJv6RQpvkpW4YRJPRLknEDSQU",
+    "rating": 5,
+    "reviewsCount": 10,
+    "openingHours": [
+      "Monday: 8 AM to 5 PM",
+      "Tuesday: 8 AM to 5 PM",
+      "Wednesday: 8 AM to 5 PM",
+      "Thursday: 8 AM to 5 PM",
+      "Friday: 8 AM to 5 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Cabinet maker",
+    "localImages": [
+      "/images/real/innosaw-smithville.jpg",
+      "/images/real/innosaw-smithville-2.jpg"
+    ]
+  },
+  "found-fine-art-bastrop": {
+    "apifyTitle": "Found Fine Art",
+    "address": "912 Water St, Bastrop, TX 78602",
+    "street": "912 Water St",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1102487,
+    "lng": -97.3190174,
+    "phone": "(512) 718-1630",
+    "website": "http://foundfa.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Found%20Fine%20Art&query_place_id=ChIJPV9TbwCbRIYRA6kene0AitY",
+    "rating": 4.9,
+    "reviewsCount": 19,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: 10 AM to 6 PM",
+      "Wednesday: 10 AM to 6 PM",
+      "Thursday: 10 AM to 6 PM",
+      "Friday: 10 AM to 6 PM",
+      "Saturday: 10 AM to 6 PM",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Art gallery",
+    "localImages": [
+      "/images/real/found-fine-art-bastrop.jpg",
+      "/images/real/found-fine-art-bastrop-2.jpg"
+    ]
+  },
+  "gabourel-fine-art-framing": {
+    "apifyTitle": "Gabourel Fine Art Framing",
+    "address": "2710 TX-21 E, Bastrop, TX 78602",
+    "street": "2710 TX-21 E",
+    "city": "Bastrop",
+    "postalCode": "78602",
+    "lat": 30.1113691,
+    "lng": -97.2949867,
+    "phone": "(737) 274-8897",
+    "website": "http://www.gabourelfaf.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Gabourel%20Fine%20Art%20Framing&query_place_id=ChIJxS9h7H-bRIYRSEYRAXtMMgc",
+    "rating": 5,
+    "reviewsCount": 12,
+    "openingHours": [
+      "Monday: 9 AM to 5 PM",
+      "Tuesday: 9 AM to 5 PM",
+      "Wednesday: 9 AM to 5 PM",
+      "Thursday: 9 AM to 5 PM",
+      "Friday: 9 AM to 5 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Picture frame shop",
+    "localImages": [
+      "/images/real/gabourel-fine-art-framing.jpg",
+      "/images/real/gabourel-fine-art-framing-2.jpg"
+    ]
+  },
+  "faire-la-nouba-smithville": {
+    "apifyTitle": "Faire la Nouba",
+    "address": "110 Main St, Smithville, TX 78957",
+    "street": "110 Main St",
+    "city": "Smithville",
+    "postalCode": "78957",
+    "lat": 30.0072407,
+    "lng": -97.1600605,
+    "phone": "(512) 237-1013",
+    "website": "https://fairelanouba.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Faire%20la%20Nouba&query_place_id=ChIJ2U_I1_SBRIYRzoiNt_kTjoc",
+    "rating": 4.9,
+    "reviewsCount": 14,
+    "openingHours": [
+      "Monday: Closed",
+      "Tuesday: Closed",
+      "Wednesday: 10 AM to 7 PM",
+      "Thursday: 10 AM to 7 PM",
+      "Friday: 10 AM to 7 PM",
+      "Saturday: 10 AM to 7 PM",
+      "Sunday: 10 AM to 3 PM"
+    ],
+    "googleCategory": "Home goods store",
+    "localImages": [
+      "/images/real/faire-la-nouba-smithville.jpg",
+      "/images/real/faire-la-nouba-smithville-2.jpg"
+    ]
+  },
+  "chavero-welding-services": {
+    "apifyTitle": "Chavero welding services",
+    "address": "100 Double C Dr, Cedar Creek, TX 78612",
+    "street": "100 Double C Dr",
+    "city": "Cedar Creek",
+    "postalCode": "78612",
+    "lat": 30.0928379,
+    "lng": -97.5032149,
+    "phone": "(512) 736-6816",
+    "website": "https://sites.google.com/view/ironmaxweldingservices/p%C3%A1gina-principal",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Chavero%20welding%20services&query_place_id=ChIJF_6oZECvDGsR4yY0Rl_v8Wk",
+    "rating": 5,
+    "reviewsCount": 6,
+    "openingHours": [
+      "Monday: 8 AM to 5:30 PM",
+      "Tuesday: 8 AM to 5:30 PM",
+      "Wednesday: 8 AM to 5:30 PM",
+      "Thursday: 8 AM to 5:30 PM",
+      "Friday: 8 AM to 5:30 PM",
+      "Saturday: 9 AM to 4 AM",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Welder",
+    "localImages": [
+      "/images/real/chavero-welding-services.jpg",
+      "/images/real/chavero-welding-services-2.jpg"
+    ]
+  },
+  "rains-welding-red-rock": {
+    "apifyTitle": "Rains Welding",
+    "address": "162 Bateman Rd, Red Rock, TX 78662",
+    "street": "162 Bateman Rd",
+    "city": "Red Rock",
+    "postalCode": "78662",
+    "lat": 29.9523914,
+    "lng": -97.4777487,
+    "phone": "(512) 545-4403",
+    "website": "https://www.facebook.com/share/1CHo7FjBXf/?mibextid=wwXIfr",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Rains%20Welding&query_place_id=ChIJ3_ztcwehRIYRM-RE5ccUCHU",
+    "rating": 5,
+    "reviewsCount": 6,
+    "openingHours": [
+      "Monday: Open 24 hours",
+      "Tuesday: Open 24 hours",
+      "Wednesday: Open 24 hours",
+      "Thursday: Open 24 hours",
+      "Friday: Open 24 hours",
+      "Saturday: Open 24 hours",
+      "Sunday: Open 24 hours"
+    ],
+    "googleCategory": "Welder",
+    "localImages": [
+      "/images/real/rains-welding-red-rock.jpg",
+      "/images/real/rains-welding-red-rock-2.jpg"
+    ]
+  },
+  "sykes-industries-elgin": {
+    "apifyTitle": "Sykes Industries,LLC",
+    "address": "501 Innovation Wy, Elgin, TX 78621",
+    "street": "501 Innovation Wy",
+    "city": "Elgin",
+    "postalCode": "78621",
+    "lat": 30.3431574,
+    "lng": -97.4002876,
+    "phone": "(737) 388-7474",
+    "website": "https://www.sykes-industries.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sykes%20Industries%2CLLC&query_place_id=ChIJpbXiUbDrRIYRjEwAPDxd4nE",
+    "openingHours": [
+      "Monday: 8 AM to 5 PM",
+      "Tuesday: 8 AM to 5 PM",
+      "Wednesday: 8 AM to 5 PM",
+      "Thursday: 8 AM to 5 PM",
+      "Friday: 8 AM to 1 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "googleCategory": "Plastic fabrication company",
+    "localImages": [
+      "/images/real/sykes-industries-elgin.jpg",
+      "/images/real/sykes-industries-elgin-2.jpg"
+    ]
+  }
+}
