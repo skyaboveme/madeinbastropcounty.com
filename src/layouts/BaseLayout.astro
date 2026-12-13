@@ -7,7 +7,7 @@ interface Props {
 	description?: string;
 	ogImage?: string;
 	canonicalPath?: string;
-	activeNav?: "home" | "map" | "submit";
+	activeNav?: "home" | "magazine" | "map" | "submit";
 }
 
 const {
@@ -90,7 +90,9 @@ const fullTitle = title === "Made in Bastrop County"
 						County Map
 					</a>
 					<a href="/#directory" class="nav-link">Directory</a>
-					<a href="/#towns" class="nav-link">Towns</a>
+					<a href="/magazine" class="nav-link" aria-current={activeNav === "magazine" ? "page" : undefined}>
+						📖 Magazine
+					</a>
 					<a href="/map" class="nav-link" aria-current={activeNav === "map" ? "page" : undefined}>
 						Full-Screen Map
 					</a>
@@ -131,6 +133,7 @@ const fullTitle = title === "Made in Bastrop County"
 						<h4>Explore</h4>
 						<ul>
 							<li><a href="/#county-map">Interactive County Map</a></li>
+							<li><a href="/magazine">Magazine Edition (Mobile-Friendly)</a></li>
 							<li><a href="/map">Full-Screen Map Explorer</a></li>
 							<li><a href="/#directory">Browse All {MAKERS.length} Makers</a></li>
 							<li><a href="/#towns">Bastrop County Towns</a></li>

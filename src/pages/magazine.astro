@@ -1,0 +1,1091 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CATEGORIES, MAKERS, TOWNS, getMakersByCategory } from "../data/makers";
+
+let runningPage = 1;
+const chapters = CATEGORIES.map((cat, idx) => {
+	const items = getMakersByCategory(cat.slug).map((maker) => {
+		const pageNum = runningPage++;
+		return { maker, pageNum };
+	});
+	return {
+		number: String(idx + 1).padStart(2, "0"),
+		category: cat,
+		items,
+	};
+});
+---
+
+<BaseLayout
+	title="Magazine Edition — Made in Bastrop County"
+	description="Read the mobile-friendly editorial magazine edition of Made in Bastrop County: stories, real photography, craft food & spirits, farms, sawmills, foundries, artisans, and local services across Bastrop County, Texas."
+	canonicalPath="/magazine"
+	activeNav="magazine"
+>
+	<!-- MAGAZINE COVER & MASTHEAD -->
+	<section class="mag-cover" id="mag-top">
+		<div class="container">
+			<div class="mag-folio-bar">
+				<span>VOL. I • THE LOST PINES EDITION</span>
+				<span>BASTROP COUNTY, TEXAS • EST. 1832</span>
+				<span>{MAKERS.length} VERIFIED MAKERS &amp; SERVICES</span>
+			</div>
+
+			<div class="mag-masthead">
+				<div class="mag-masthead-title-wrap">
+					<span class="mag-subhead-kicker">The Illustrated County Almanac &amp; Local Maker Directory</span>
+					<h1 class="mag-wordmark">Made in Bastrop County</h1>
+				</div>
+				<img
+					src="/images/stamp-logo.jpg"
+					alt="Made in Bastrop County Official Stamp Seal"
+					class="mag-masthead-stamp stamp-logo-blend"
+					width="124"
+					height="124"
+				/>
+			</div>
+
+			<div class="mag-cover-spread">
+				<div class="mag-cover-photo">
+					<img
+						src="/images/hero-workbench.jpg"
+						alt="Handcrafted goods, Bastrop County wildflower honey, pecans, sourdough, leatherwork, and Elgin clay brick under the Lost Pines"
+						width="1400"
+						height="820"
+					/>
+					<div class="mag-cover-overlay"></div>
+					<div class="mag-cover-callouts">
+						<span class="cover-pill">★ Cover Issue • 8 Communities</span>
+						<h2>From 1882 Smokehouses &amp; Bronze Foundries to Space-Age Hardware</h2>
+						<p>
+							Flip through all seven chapters of Bastrop County craftsmanship—complete with real
+							photography, verified hours, direct phone numbers, and exact map links.
+						</p>
+						<div class="cover-actions">
+							<a href="#chapter-01" class="btn btn-primary">Start Reading Chapter 01 ↓</a>
+							<a href="/?view=grid#directory" class="btn btn-ghost-light">⊞ Switch to Grid</a>
+							<a href="/map" class="btn btn-ghost-light">🗺 Open Map</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- TABLE OF CONTENTS -->
+				<aside class="mag-toc" aria-label="Magazine Table of Contents">
+					<div class="toc-head">
+						<span class="eyebrow">Inside This Issue</span>
+						<h3>Table of Contents</h3>
+					</div>
+					<ol class="toc-list">
+						{chapters.map((ch) => (
+							<li>
+								<a href={`#chapter-${ch.number}`} class="toc-link">
+									<span class="toc-num" style={`color:${ch.category.color}`}>{ch.number}</span>
+									<span class="toc-text">
+										<strong>{ch.category.name}</strong>
+										<small>{ch.items.length} local features</small>
+									</span>
+									<span class="toc-arrow">→</span>
+								</a>
+							</li>
+						))}
+					</ol>
+				</aside>
+			</div>
+		</div>
+	</section>
+
+	<!-- STICKY MOBILE-FRIENDLY CHAPTER & FILTER RIBBON -->
+	<div class="mag-sticky-bar" id="mag-sticky-bar">
+		<div class="container mag-sticky-inner">
+			<div class="mag-chapter-strip" role="navigation" aria-label="Jump to chapter">
+				{chapters.map((ch) => (
+					<a href={`#chapter-${ch.number}`} class="chapter-pill">
+						<span class="cat-dot" style={`background:${ch.category.color}`}></span>
+						<span>{ch.number} {ch.category.shortName}</span>
+					</a>
+				))}
+			</div>
+
+			<div class="mag-filter-tools">
+				<input
+					type="search"
+					id="mag-search"
+					class="mag-search-input"
+					placeholder="Search issue..."
+					aria-label="Search makers in magazine view"
+				/>
+				<select id="mag-town" class="mag-town-select" aria-label="Filter magazine by town">
+					<option value="all">All 8 Towns</option>
+					{TOWNS.map((t) => (
+						<option value={t.name}>{t.name}</option>
+					))}
+				</select>
+				<span class="mag-match-count" id="mag-match-count">{MAKERS.length} articles</span>
+			</div>
+		</div>
+	</div>
+
+	<!-- EDITORIAL CHAPTERS -->
+	<div class="mag-issue-body" id="mag-issue-body">
+		{chapters.map((ch) => (
+			<section
+				class="mag-chapter"
+				id={`chapter-${ch.number}`}
+				data-mag-chapter={ch.category.slug}
+			>
+				<!-- CHAPTER OPENER SPREAD -->
+				<div class="container">
+					<header class="chapter-opener">
+						<div class="chapter-opener-copy">
+							<span class="chapter-num-label" style={`color:${ch.category.color}`}>
+								CHAPTER {ch.number} • {ch.items.length} FEATURES
+							</span>
+							<h2>{ch.category.name}</h2>
+							<p>{ch.category.description}</p>
+						</div>
+						<div class="chapter-opener-photo">
+							<img
+								src={ch.category.image}
+								alt={ch.category.imageAlt}
+								loading="lazy"
+								width="760"
+								height="420"
+							/>
+						</div>
+					</header>
+
+					<!-- ARTICLES INSIDE CHAPTER -->
+					<div class="chapter-articles">
+						{ch.items.map(({ maker, pageNum }, idx) => {
+							const isLead = idx === 0;
+							const photos =
+								maker.gallery && maker.gallery.length > 0 ? maker.gallery : [maker.image];
+							const mapsUrl =
+								maker.googleMapsUrl ||
+								`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+									`${maker.name} ${maker.address}`
+								)}`;
+							const searchBlob = [
+								maker.name,
+								maker.tagline,
+								maker.town,
+								ch.category.name,
+								maker.address,
+								...maker.products,
+								...maker.story,
+							]
+								.join(" ")
+								.toLowerCase();
+
+							return (
+								<article
+									class={`mag-article ${isLead ? "is-lead" : idx % 2 === 0 ? "is-alt" : ""}`}
+									data-mag-article
+									data-town={maker.town}
+									data-search={searchBlob}
+								>
+									<!-- Swipeable Photo Deck (single or multi-photo) -->
+									<div class="article-visual">
+										<div class="photo-carousel" aria-label={`Photos of ${maker.name}`}>
+											{photos.map((photoSrc, pIdx) => (
+												<figure class="photo-slide">
+													<img
+														src={photoSrc}
+														alt={`${maker.name} in ${maker.town}, TX — image ${pIdx + 1}`}
+														loading="lazy"
+														width="840"
+														height="540"
+													/>
+													{photos.length > 1 && (
+														<span class="slide-counter">
+															{pIdx + 1} / {photos.length}
+															{pIdx === 0 ? " • Swipe →" : ""}
+														</span>
+													)}
+												</figure>
+											))}
+										</div>
+										<div class="article-visual-caption">
+											<span class="folio-tag">P. {String(pageNum).padStart(2, "0")}</span>
+											<span>{maker.town}, Bastrop County</span>
+											{maker.rating && (
+												<span class="mag-rating-inline">
+													★ {maker.rating.toFixed(1)}
+													{maker.reviewsCount ? ` (${maker.reviewsCount.toLocaleString()})` : ""}
+												</span>
+											)}
+										</div>
+									</div>
+
+									<!-- Editorial Copy Column -->
+									<div class="article-copy">
+										<div class="article-kicker-row">
+											<span class="article-cat-pill" style={`background:${ch.category.color}`}>
+												{ch.category.shortName}
+											</span>
+											{maker.founded && <span class="article-founded">{maker.founded}</span>}
+											{isLead && <span class="lead-feature-tag">★ Chapter Feature</span>}
+										</div>
+
+										<h3>
+											<a href={`/makers/${maker.slug}`}>{maker.name}</a>
+										</h3>
+										<p class="article-deck">{maker.tagline}</p>
+
+										<div class="article-prose">
+											{maker.story.map((para, pIdx) => (
+												<p class={pIdx === 0 ? "drop-cap" : ""}>{para}</p>
+											))}
+										</div>
+
+										{maker.highlights[0] && (
+											<blockquote class="article-quote" style={`border-color:${ch.category.color}`}>
+												“{maker.highlights[0]}”
+											</blockquote>
+										)}
+
+										<div class="article-made-list">
+											<span class="made-label">What’s Made Here:</span>
+											<div class="made-tags">
+												{maker.products.map((prod) => (
+													<span class="maker-product-tag">{prod}</span>
+												))}
+											</div>
+										</div>
+
+										<div class="article-practical">
+											<div>
+												<strong>Address:</strong> {maker.address}
+											</div>
+											{maker.phone && (
+												<div>
+													<strong>Phone:</strong>{" "}
+													<a href={`tel:${maker.phone.replace(/[^+\d]/g, "")}`}>{maker.phone}</a>
+												</div>
+											)}
+											{maker.openingHours && maker.openingHours.length > 0 && (
+												<details class="hours-drawer">
+													<summary>View Verified Hours ({maker.openingHours.length} days)</summary>
+													<ul>
+														{maker.openingHours.map((line) => (
+															<li>{line}</li>
+														))}
+													</ul>
+												</details>
+											)}
+										</div>
+
+										<div class="article-actions">
+											<a href={`/makers/${maker.slug}`} class="btn btn-primary btn-sm">
+												Full Profile &amp; Map →
+											</a>
+											<a
+												href={mapsUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="btn btn-outline btn-sm"
+											>
+												Directions ↗
+											</a>
+											{maker.website && (
+												<a
+													href={maker.website}
+													target="_blank"
+													rel="noopener noreferrer"
+													class="btn btn-outline btn-sm"
+												>
+													Website ↗
+												</a>
+											)}
+										</div>
+									</div>
+								</article>
+							);
+						})}
+					</div>
+				</div>
+			</section>
+		))}
+	</div>
+
+	<div id="mag-empty" class="container mag-empty" hidden>
+		<h3>No articles match that filter</h3>
+		<p>Clear your search or switch back to “All 8 Towns” to read the full magazine edition.</p>
+		<button type="button" id="mag-reset-btn" class="btn btn-primary">Show Full Issue</button>
+	</div>
+
+	<!-- FLOATING MOBILE BACK-TO-CONTENTS PILL -->
+	<div class="floating-mag-nav" aria-label="Quick magazine controls">
+		<a href="#mag-top" class="float-btn">↑ Contents</a>
+		<a href="/map" class="float-btn float-btn-dark">🗺 Map</a>
+	</div>
+</BaseLayout>
+
+<style>
+	/* COVER & MASTHEAD */
+	.mag-cover {
+		background: linear-gradient(180deg, #faf6f0 0%, #f3eadb 100%);
+		padding-block: 1.75rem 3.25rem;
+		border-bottom: 2px solid var(--border-strong);
+	}
+
+	.mag-folio-bar {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 1.25rem;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.12em;
+		color: var(--rust);
+		font-weight: 600;
+		padding-bottom: 0.75rem;
+		border-bottom: 2px solid var(--ink);
+	}
+
+	.mag-masthead {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding-block: 1.35rem;
+		border-bottom: 1px solid var(--ink);
+		margin-bottom: 2rem;
+	}
+
+	.mag-subhead-kicker {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+		text-transform: uppercase;
+		letter-spacing: 0.11em;
+		color: var(--pine);
+		margin-bottom: 0.35rem;
+	}
+
+	.mag-wordmark {
+		font-family: var(--font-display);
+		font-size: clamp(2.25rem, 5.4vw, 4.4rem);
+		font-weight: 800;
+		line-height: 0.98;
+		letter-spacing: -0.03em;
+		color: var(--ink);
+	}
+
+	.mag-masthead-stamp {
+		width: 112px;
+		height: 112px;
+		flex-shrink: 0;
+		transform: rotate(5deg);
+	}
+
+	.mag-cover-spread {
+		display: grid;
+		grid-template-columns: 1.45fr 0.85fr;
+		gap: 1.75rem;
+		align-items: stretch;
+	}
+
+	.mag-cover-photo {
+		position: relative;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		min-height: 440px;
+		display: flex;
+		align-items: flex-end;
+		box-shadow: var(--shadow-lg);
+		background: var(--pine);
+	}
+
+	.mag-cover-photo img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.mag-cover-overlay {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			to top,
+			rgba(18, 30, 23, 0.92) 0%,
+			rgba(18, 30, 23, 0.55) 50%,
+			rgba(18, 30, 23, 0.15) 100%
+		);
+	}
+
+	.mag-cover-callouts {
+		position: relative;
+		z-index: 1;
+		padding: 2.25rem;
+		color: #faf6f0;
+	}
+
+	.cover-pill {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: #f4d3a1;
+		background: rgba(155, 63, 34, 0.72);
+		padding: 0.28rem 0.75rem;
+		border-radius: 999px;
+		margin-bottom: 0.85rem;
+	}
+
+	.mag-cover-callouts h2 {
+		color: #fffdf9;
+		font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+		margin-bottom: 0.7rem;
+	}
+
+	.mag-cover-callouts p {
+		margin: 0 0 1.35rem;
+		color: rgba(250, 246, 240, 0.88);
+		font-size: 0.98rem;
+		max-width: 54ch;
+	}
+
+	.cover-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+	}
+
+	/* TABLE OF CONTENTS */
+	.mag-toc {
+		background: #fffdf9;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius-lg);
+		padding: 1.5rem 1.6rem;
+		box-shadow: var(--shadow-sm);
+		display: flex;
+		flex-direction: column;
+	}
+
+	.toc-head {
+		padding-bottom: 0.85rem;
+		border-bottom: 2px solid var(--ink);
+		margin-bottom: 0.5rem;
+	}
+
+	.toc-head h3 {
+		font-size: 1.45rem;
+		margin-top: 0.25rem;
+	}
+
+	.toc-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.toc-link {
+		display: grid;
+		grid-template-columns: 2.1rem 1fr auto;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.68rem 0.35rem;
+		text-decoration: none;
+		border-bottom: 1px dashed var(--border);
+		transition: background 0.14s ease, padding-left 0.14s ease;
+	}
+
+	.toc-list li:last-child .toc-link {
+		border-bottom: none;
+	}
+
+	.toc-link:hover {
+		background: var(--bg);
+		padding-left: 0.6rem;
+	}
+
+	.toc-num {
+		font-family: var(--font-display);
+		font-size: 1.35rem;
+		font-weight: 800;
+		line-height: 1;
+	}
+
+	.toc-text strong {
+		display: block;
+		font-size: 0.93rem;
+		color: var(--ink);
+		line-height: 1.25;
+	}
+
+	.toc-text small {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		color: var(--muted);
+	}
+
+	.toc-arrow {
+		color: var(--rust);
+		font-weight: 700;
+	}
+
+	/* STICKY RIBBON */
+	.mag-sticky-bar {
+		position: sticky;
+		top: 4.75rem;
+		z-index: 900;
+		background: rgba(250, 246, 240, 0.96);
+		backdrop-filter: blur(12px);
+		border-bottom: 1px solid var(--border-strong);
+		padding-block: 0.7rem;
+		box-shadow: 0 6px 18px rgba(24, 37, 30, 0.05);
+	}
+
+	.mag-sticky-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+
+	.mag-chapter-strip {
+		display: flex;
+		gap: 0.45rem;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		padding-bottom: 0.15rem;
+	}
+
+	.mag-chapter-strip::-webkit-scrollbar {
+		display: none;
+	}
+
+	.chapter-pill {
+		flex-shrink: 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		text-decoration: none;
+		font-family: var(--font-mono);
+		font-size: 0.74rem;
+		font-weight: 600;
+		color: var(--ink-soft);
+		background: var(--surface);
+		border: 1px solid var(--border-strong);
+		padding: 0.36rem 0.78rem;
+		border-radius: 999px;
+		transition: all 0.15s ease;
+	}
+
+	.chapter-pill:hover {
+		background: var(--pine);
+		border-color: var(--pine);
+		color: #fff;
+	}
+
+	.mag-filter-tools {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
+	}
+
+	.mag-search-input {
+		flex: 1 1 200px;
+		font-family: var(--font-sans);
+		font-size: 0.88rem;
+		padding: 0.48rem 0.9rem;
+		border-radius: 999px;
+		border: 1.5px solid var(--border-strong);
+		background: #fff;
+		color: var(--ink);
+		outline: none;
+	}
+
+	.mag-search-input:focus {
+		border-color: var(--rust);
+	}
+
+	.mag-town-select {
+		font-family: var(--font-sans);
+		font-size: 0.84rem;
+		font-weight: 600;
+		padding: 0.48rem 0.85rem;
+		border-radius: 999px;
+		border: 1.5px solid var(--border-strong);
+		background: #fff;
+		color: var(--ink);
+	}
+
+	.mag-match-count {
+		font-family: var(--font-mono);
+		font-size: 0.74rem;
+		color: var(--muted);
+		margin-left: auto;
+	}
+
+	/* CHAPTERS */
+	.mag-chapter {
+		padding-block: 3.75rem;
+		border-bottom: 1px solid var(--border-strong);
+		scroll-margin-top: 11.5rem;
+	}
+
+	.mag-chapter:nth-child(even) {
+		background: #f6efe4;
+	}
+
+	.chapter-opener {
+		display: grid;
+		grid-template-columns: 1.15fr 1fr;
+		gap: 2rem;
+		align-items: center;
+		padding-bottom: 2.25rem;
+		margin-bottom: 2.75rem;
+		border-bottom: 2px solid var(--ink);
+	}
+
+	.chapter-num-label {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		margin-bottom: 0.5rem;
+	}
+
+	.chapter-opener h2 {
+		font-size: clamp(2rem, 3.8vw, 3.1rem);
+		margin-bottom: 0.75rem;
+	}
+
+	.chapter-opener p {
+		margin: 0;
+		font-size: 1.06rem;
+		color: var(--ink-soft);
+		max-width: 50ch;
+	}
+
+	.chapter-opener-photo {
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		aspect-ratio: 16 / 9;
+		box-shadow: var(--shadow-md);
+		border: 1px solid var(--border);
+	}
+
+	.chapter-opener-photo img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* ARTICLES */
+	.chapter-articles {
+		display: flex;
+		flex-direction: column;
+		gap: 3rem;
+	}
+
+	.mag-article {
+		display: grid;
+		grid-template-columns: 1.05fr 1.15fr;
+		gap: 2.25rem;
+		align-items: start;
+		background: #fffdf9;
+		border: 1px solid var(--border-strong);
+		border-radius: 1.25rem;
+		padding: 1.75rem;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.mag-article.is-lead {
+		border-top: 4px solid var(--rust);
+		box-shadow: var(--shadow-md);
+	}
+
+	.mag-article.is-alt .article-visual {
+		order: 2;
+	}
+
+	/* SWIPEABLE PHOTO CAROUSEL */
+	.photo-carousel {
+		display: flex;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		border-radius: var(--radius-md);
+		scrollbar-width: thin;
+		background: var(--bg-deep);
+	}
+
+	.photo-slide {
+		flex: 0 0 100%;
+		margin: 0;
+		position: relative;
+		scroll-snap-align: start;
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+	}
+
+	.photo-slide img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.slide-counter {
+		position: absolute;
+		bottom: 0.7rem;
+		right: 0.7rem;
+		background: rgba(24, 37, 30, 0.8);
+		color: #faf6f0;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		padding: 0.24rem 0.62rem;
+		border-radius: 999px;
+		backdrop-filter: blur(6px);
+	}
+
+	.article-visual-caption {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding-top: 0.65rem;
+		font-family: var(--font-mono);
+		font-size: 0.73rem;
+		color: var(--muted);
+	}
+
+	.folio-tag {
+		font-weight: 700;
+		color: var(--rust);
+	}
+
+	.mag-rating-inline {
+		color: #7a4b0b;
+		font-weight: 700;
+		background: #fdf3dc;
+		border: 1px solid #eed69c;
+		padding: 0.12rem 0.5rem;
+		border-radius: 999px;
+	}
+
+	/* ARTICLE COPY */
+	.article-kicker-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin-bottom: 0.65rem;
+	}
+
+	.article-cat-pill {
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: #fff;
+		padding: 0.24rem 0.68rem;
+		border-radius: 999px;
+	}
+
+	.article-founded {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--muted);
+	}
+
+	.lead-feature-tag {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 700;
+		color: var(--rust);
+		background: #fbf0ec;
+		border: 1px solid #e7c5b8;
+		padding: 0.2rem 0.6rem;
+		border-radius: 999px;
+	}
+
+	.article-copy h3 {
+		font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+		line-height: 1.12;
+		margin-bottom: 0.5rem;
+	}
+
+	.article-copy h3 a {
+		text-decoration: none;
+	}
+
+	.article-copy h3 a:hover {
+		color: var(--rust);
+	}
+
+	.article-deck {
+		margin: 0 0 1rem;
+		font-size: 1.05rem;
+		font-weight: 500;
+		color: var(--ink-soft);
+		line-height: 1.5;
+	}
+
+	.article-prose p {
+		margin: 0 0 0.85rem;
+		font-size: 0.96rem;
+		line-height: 1.72;
+		color: var(--muted);
+	}
+
+	.article-prose p.drop-cap::first-letter {
+		font-family: var(--font-display);
+		font-size: 2.8rem;
+		font-weight: 700;
+		float: left;
+		line-height: 0.82;
+		padding-right: 0.45rem;
+		padding-top: 0.14rem;
+		color: var(--rust);
+	}
+
+	.article-quote {
+		margin: 1rem 0 1.1rem;
+		padding: 0.65rem 1rem;
+		border-left: 3.5px solid var(--rust);
+		background: var(--bg);
+		font-family: var(--font-display);
+		font-style: italic;
+		font-size: 1rem;
+		color: var(--ink);
+		border-radius: 0 0.5rem 0.5rem 0;
+	}
+
+	.article-made-list {
+		margin-bottom: 1rem;
+	}
+
+	.made-label {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--pine);
+		margin-bottom: 0.4rem;
+	}
+
+	.made-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.38rem;
+	}
+
+	.article-practical {
+		padding: 0.85rem 1rem;
+		background: var(--bg);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		font-size: 0.84rem;
+		color: var(--ink-soft);
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		margin-bottom: 1.1rem;
+	}
+
+	.article-practical a {
+		color: var(--rust);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.hours-drawer summary {
+		cursor: pointer;
+		font-weight: 700;
+		color: var(--pine);
+		margin-top: 0.2rem;
+	}
+
+	.hours-drawer ul {
+		list-style: none;
+		padding: 0.4rem 0 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.18rem;
+		font-size: 0.8rem;
+	}
+
+	.article-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+	}
+
+	.btn-sm {
+		padding: 0.54rem 1.05rem;
+		font-size: 0.84rem;
+	}
+
+	.mag-empty {
+		text-align: center;
+		padding-block: 4rem;
+	}
+
+	.mag-empty p {
+		color: var(--muted);
+		margin: 0.5rem 0 1.25rem;
+	}
+
+	/* FLOATING MOBILE NAV */
+	.floating-mag-nav {
+		position: fixed;
+		bottom: 1.15rem;
+		right: 1.15rem;
+		z-index: 950;
+		display: flex;
+		gap: 0.45rem;
+	}
+
+	.float-btn {
+		background: rgba(250, 246, 240, 0.96);
+		color: var(--ink);
+		border: 1.5px solid var(--border-strong);
+		border-radius: 999px;
+		padding: 0.52rem 0.95rem;
+		font-size: 0.8rem;
+		font-weight: 700;
+		text-decoration: none;
+		box-shadow: 0 8px 24px rgba(24, 37, 30, 0.2);
+		backdrop-filter: blur(8px);
+	}
+
+	.float-btn-dark {
+		background: var(--pine);
+		color: #faf6f0;
+		border-color: var(--pine);
+	}
+
+	/* MOBILE-FIRST POLISH */
+	@media (max-width: 960px) {
+		.mag-cover-spread,
+		.chapter-opener,
+		.mag-article {
+			grid-template-columns: 1fr;
+		}
+
+		.mag-article.is-alt .article-visual {
+			order: 0;
+		}
+
+		.mag-cover-photo {
+			min-height: 360px;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.mag-masthead {
+			flex-direction: row;
+			align-items: center;
+			padding-block: 1rem;
+			margin-bottom: 1.25rem;
+		}
+
+		.mag-masthead-stamp {
+			width: 74px;
+			height: 74px;
+		}
+
+		.mag-cover-callouts {
+			padding: 1.35rem;
+		}
+
+		.mag-chapter {
+			padding-block: 2.5rem;
+			scroll-margin-top: 12.5rem;
+		}
+
+		.mag-article {
+			padding: 0;
+			overflow: hidden;
+			gap: 0;
+			border-radius: 1rem;
+		}
+
+		.photo-carousel {
+			border-radius: 0;
+		}
+
+		.article-visual-caption {
+			padding: 0.65rem 1.1rem 0;
+		}
+
+		.article-copy {
+			padding: 1rem 1.1rem 1.35rem;
+		}
+
+		.article-actions {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.article-actions .btn-primary {
+			grid-column: 1 / -1;
+		}
+
+		.mag-match-count {
+			width: 100%;
+			margin-left: 0;
+		}
+	}
+</style>
+
+<script>
+	const searchInput = document.getElementById("mag-search") as HTMLInputElement | null;
+	const townSelect = document.getElementById("mag-town") as HTMLSelectElement | null;
+	const countEl = document.getElementById("mag-match-count");
+	const emptyEl = document.getElementById("mag-empty");
+	const resetBtn = document.getElementById("mag-reset-btn");
+
+	const articles = Array.from(document.querySelectorAll<HTMLElement>("[data-mag-article]"));
+	const chapters = Array.from(document.querySelectorAll<HTMLElement>("[data-mag-chapter]"));
+
+	function filterMagazine() {
+		const q = (searchInput?.value || "").trim().toLowerCase();
+		const town = townSelect?.value || "all";
+		let visibleArticles = 0;
+
+		articles.forEach((art) => {
+			const okTown = town === "all" || art.dataset.town === town;
+			const okSearch = !q || (art.dataset.search || "").includes(q);
+			const show = okTown && okSearch;
+			art.hidden = !show;
+			if (show) visibleArticles++;
+		});
+
+		chapters.forEach((ch) => {
+			const hasAny = Array.from(ch.querySelectorAll<HTMLElement>("[data-mag-article]")).some(
+				(a) => !a.hidden
+			);
+			ch.hidden = !hasAny;
+		});
+
+		if (countEl) {
+			countEl.textContent = `${visibleArticles} ${visibleArticles === 1 ? "article" : "articles"}`;
+		}
+		if (emptyEl) {
+			emptyEl.hidden = visibleArticles > 0;
+		}
+	}
+
+	searchInput?.addEventListener("input", filterMagazine);
+	townSelect?.addEventListener("change", filterMagazine);
+	resetBtn?.addEventListener("click", () => {
+		if (searchInput) searchInput.value = "";
+		if (townSelect) townSelect.value = "all";
+		filterMagazine();
+	});
+</script>

@@ -32,6 +32,7 @@ const featuredMakers = MAKERS.filter((m) => m.featured);
 
 				<div class="hero-actions">
 					<a href="#county-map" class="btn btn-primary">🗺 Explore the County Map</a>
+					<a href="/magazine" class="btn btn-ghost-light">📖 Read Magazine View</a>
 					<a href="#directory" class="btn btn-ghost-light">Browse All {MAKERS.length} Makers ↓</a>
 				</div>
 
@@ -213,6 +214,17 @@ const featuredMakers = MAKERS.filter((m) => m.featured);
 					</div>
 
 					<div class="dir-status-bar">
+						<div class="view-toggle" role="group" aria-label="Switch directory view style">
+							<button type="button" class="view-toggle-btn is-active" data-view-mode="grid" aria-pressed="true">
+								⊞ Grid
+							</button>
+							<button type="button" class="view-toggle-btn" data-view-mode="magazine" aria-pressed="false">
+								📖 Magazine
+							</button>
+						</div>
+						<a href="/magazine" class="mag-edition-pill" title="Open dedicated Magazine Edition">
+							Full Issue ↗
+						</a>
 						<label class="sort-wrap">
 							<span class="filter-label">Sort:</span>
 							<select id="dir-sort" class="sort-select" aria-label="Sort makers">
@@ -231,8 +243,8 @@ const featuredMakers = MAKERS.filter((m) => m.featured);
 			</div>
 
 			<div class="cards-grid" id="directory-grid">
-				{MAKERS.map((maker) => (
-					<MakerCard maker={maker} showLocateBtn={true} />
+				{MAKERS.map((maker, idx) => (
+					<MakerCard maker={maker} showLocateBtn={true} issueNumber={idx + 1} />
 				))}
 			</div>
 
@@ -704,6 +716,51 @@ const featuredMakers = MAKERS.filter((m) => m.featured);
 		cursor: pointer;
 	}
 
+	.view-toggle {
+		display: inline-flex;
+		padding: 0.18rem;
+		border-radius: 999px;
+		background: var(--bg-deep);
+		border: 1px solid var(--border-strong);
+		gap: 0.18rem;
+	}
+
+	.view-toggle-btn {
+		font-family: var(--font-sans);
+		font-size: 0.78rem;
+		font-weight: 700;
+		padding: 0.3rem 0.75rem;
+		border-radius: 999px;
+		border: none;
+		background: transparent;
+		color: var(--ink-soft);
+		cursor: pointer;
+		transition: all 0.16s ease;
+	}
+
+	.view-toggle-btn.is-active {
+		background: var(--rust);
+		color: #fff;
+		box-shadow: 0 2px 8px rgba(155, 63, 34, 0.25);
+	}
+
+	.mag-edition-pill {
+		font-family: var(--font-sans);
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: var(--pine);
+		background: #edf4ef;
+		border: 1px solid #cfe0d4;
+		padding: 0.32rem 0.72rem;
+		border-radius: 999px;
+		text-decoration: none;
+	}
+
+	.mag-edition-pill:hover {
+		background: var(--pine);
+		color: #fff;
+	}
+
 	.clear-btn {
 		font-family: var(--font-sans);
 		font-size: 0.8rem;
@@ -1094,10 +1151,49 @@ const featuredMakers = MAKERS.filter((m) => m.featured);
 		syncDirectoryUI(false);
 	}) as EventListener);
 
-	// Read URL query params on initial load (e.g., from footer links)
+	// View mode switcher: Grid vs Magazine (persisted in localStorage & ?view=magazine)
+	const viewToggleBtns = Array.from(
+		document.querySelectorAll<HTMLButtonElement>("[data-view-mode]")
+	);
+
+	function setViewMode(mode: "grid" | "magazine", persist = true) {
+		grid?.classList.toggle("is-magazine", mode === "magazine");
+		viewToggleBtns.forEach((btn) => {
+			const active = btn.dataset.viewMode === mode;
+			btn.classList.toggle("is-active", active);
+			btn.setAttribute("aria-pressed", String(active));
+		});
+		if (persist) {
+			try {
+				localStorage.setItem("mibc:dir-view", mode);
+			} catch {
+				// ignore storage errors
+			}
+		}
+	}
+
+	viewToggleBtns.forEach((btn) => {
+		btn.addEventListener("click", () => {
+			const mode = btn.dataset.viewMode === "magazine" ? "magazine" : "grid";
+			setViewMode(mode, true);
+		});
+	});
+
+	// Read URL query params on initial load (e.g., from footer links or ?view=magazine)
 	const params = new URLSearchParams(window.location.search);
 	const paramCat = params.get("category");
 	const paramTown = params.get("town");
+	const paramView = params.get("view");
+	if (paramView === "magazine" || paramView === "grid") {
+		setViewMode(paramView, true);
+	} else {
+		try {
+			const saved = localStorage.getItem("mibc:dir-view");
+			if (saved === "magazine") setViewMode("magazine", false);
+		} catch {
+			// ignore
+		}
+	}
 	if (paramCat) currentCat = paramCat;
 	if (paramTown) currentTown = paramTown;
 	if (paramCat || paramTown) {
