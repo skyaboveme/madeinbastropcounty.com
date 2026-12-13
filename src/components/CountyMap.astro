@@ -308,13 +308,52 @@ const serializedMakers = makers.map((m) => ({
 				zoomControl: true,
 			});
 
-			// Warm-toned CartoDB Voyager tiles with full Bastrop County street & town detail
-			L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-				attribution:
-					'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-				subdomains: "abcd",
-				maxZoom: 19,
-			}).addTo(map);
+			// Zero-API-key Esri basemaps with Street, Topo/Terrain, and Satellite + Labels switcher
+			const streetLayer = L.tileLayer(
+				"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+				{
+					attribution: "Tiles &copy; Esri &mdash; Source: Esri, TomTom, Garmin, FAO, NOAA, USGS",
+					maxZoom: 19,
+				}
+			);
+
+			const topoLayer = L.tileLayer(
+				"https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+				{
+					attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, TomTom, USGS, NPS",
+					maxZoom: 19,
+				}
+			);
+
+			const satelliteLayer = L.layerGroup([
+				L.tileLayer(
+					"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+					{
+						attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics",
+						maxZoom: 19,
+					}
+				),
+				L.tileLayer(
+					"https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+					{
+						maxZoom: 19,
+					}
+				),
+			]);
+
+			streetLayer.addTo(map);
+
+			L.control
+				.layers(
+					{
+						"Street Map": streetLayer,
+						"Terrain / Topo": topoLayer,
+						"Satellite": satelliteLayer,
+					},
+					undefined,
+					{ position: "topright" }
+				)
+				.addTo(map);
 
 			// Enable scroll wheel zoom only after user clicks the map so page scrolling stays smooth
 			map.on("click", () => {
