@@ -557,7 +557,7 @@ const serializedMakers = makers.map((m) => ({
 				shell?.querySelectorAll("[data-map-town]").forEach((b) =>
 					b.classList.toggle("is-active", b.getAttribute("data-map-town") === activeTown)
 				);
-				renderMarkers(false);
+				renderMarkers(activeCategory === "all" && activeTown === "all");
 			}) as EventListener);
 		});
 	}

@@ -33,7 +33,14 @@ import { CATEGORIES, MAKERS, getCategory } from "../data/makers";
 						placeholder="Filter list by name, town, or product..."
 						aria-label="Filter mapped locations"
 					/>
-					<span class="sidebar-hint">Click any maker to fly straight to their pin</span>
+					<div class="sidebar-status-row">
+						<span class="sidebar-hint" id="sidebar-status">
+							Showing all {MAKERS.length} makers • Click to locate
+						</span>
+						<button type="button" id="sidebar-clear-btn" class="sidebar-clear-btn" hidden>
+							Show All
+						</button>
+					</div>
 				</div>
 
 				<div class="sidebar-list" id="explorer-list">
@@ -47,6 +54,7 @@ import { CATEGORIES, MAKERS, getCategory } from "../data/makers";
 								data-sidebar-item
 								data-slug={m.slug}
 								data-category={m.category}
+								data-category-label={cat.shortName}
 								data-town={m.town}
 								data-search={blob}
 							>
@@ -64,6 +72,12 @@ import { CATEGORIES, MAKERS, getCategory } from "../data/makers";
 							</button>
 						);
 					})}
+					<div id="sidebar-empty" class="sidebar-empty" hidden>
+						<p>No makers match that town &amp; category filter.</p>
+						<button type="button" id="sidebar-empty-reset" class="btn btn-outline">
+							Reset Filters
+						</button>
+					</div>
 				</div>
 			</aside>
 
@@ -150,12 +164,43 @@ import { CATEGORIES, MAKERS, getCategory } from "../data/makers";
 		border-color: var(--rust);
 	}
 
+	.sidebar-status-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		margin-top: 0.5rem;
+	}
+
 	.sidebar-hint {
 		display: block;
 		font-family: var(--font-mono);
-		font-size: 0.68rem;
+		font-size: 0.69rem;
 		color: var(--muted);
-		margin-top: 0.45rem;
+	}
+
+	.sidebar-clear-btn {
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: var(--rust);
+		background: #fbf0ec;
+		border: 1px solid #e7c5b8;
+		border-radius: 999px;
+		padding: 0.18rem 0.58rem;
+		cursor: pointer;
+		white-space: nowrap;
+	}
+
+	.sidebar-empty {
+		padding: 2rem 1.25rem;
+		text-align: center;
+		color: var(--muted);
+		font-size: 0.88rem;
+	}
+
+	.sidebar-empty p {
+		margin: 0 0 0.85rem;
 	}
 
 	.sidebar-list {
@@ -237,25 +282,72 @@ import { CATEGORIES, MAKERS, getCategory } from "../data/makers";
 
 <script>
 	const search = document.getElementById("sidebar-search") as HTMLInputElement | null;
+	const listEl = document.getElementById("explorer-list");
+	const statusEl = document.getElementById("sidebar-status");
+	const clearBtn = document.getElementById("sidebar-clear-btn") as HTMLButtonElement | null;
+	const emptyEl = document.getElementById("sidebar-empty");
+	const emptyResetBtn = document.getElementById("sidebar-empty-reset");
 	const items = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-sidebar-item]"));
+
+	const catLabels: Record<string, string> = {};
+	items.forEach((item) => {
+		if (item.dataset.category && item.dataset.categoryLabel) {
+			catLabels[item.dataset.category] = item.dataset.categoryLabel;
+		}
+	});
 
 	let mapCat = "all";
 	let mapTown = "all";
 	let query = "";
 
-	function filterSidebar() {
+	function filterSidebar(scrollTop = false) {
+		let visible = 0;
 		items.forEach((item) => {
 			const okCat = mapCat === "all" || item.dataset.category === mapCat;
 			const okTown = mapTown === "all" || item.dataset.town === mapTown;
 			const okQ = !query || (item.dataset.search || "").includes(query);
-			item.hidden = !(okCat && okTown && okQ);
+			const show = okCat && okTown && okQ;
+			item.hidden = !show;
+			if (show) visible++;
 		});
+
+		const parts: string[] = [];
+		if (mapCat !== "all") parts.push(catLabels[mapCat] || mapCat);
+		if (mapTown !== "all") parts.push(mapTown);
+
+		if (statusEl) {
+			if (parts.length > 0 || query) {
+				const scope = parts.length > 0 ? ` in ${parts.join(" • ")}` : "";
+				statusEl.textContent = `Showing ${visible} ${visible === 1 ? "maker" : "makers"}${scope}`;
+			} else {
+				statusEl.textContent = `Showing all ${items.length} makers • Click to locate`;
+			}
+		}
+
+		const hasFilter = mapCat !== "all" || mapTown !== "all" || query.length > 0;
+		if (clearBtn) clearBtn.hidden = !hasFilter;
+		if (emptyEl) emptyEl.hidden = visible > 0;
+		if (scrollTop && listEl) listEl.scrollTop = 0;
+	}
+
+	function resetAllFilters() {
+		mapCat = "all";
+		mapTown = "all";
+		query = "";
+		if (search) search.value = "";
+		filterSidebar(true);
+		window.dispatchEvent(
+			new CustomEvent("mibc:directory-filter", { detail: { category: "all", town: "all" } })
+		);
 	}
 
 	search?.addEventListener("input", () => {
 		query = search.value.trim().toLowerCase();
-		filterSidebar();
+		filterSidebar(true);
 	});
+
+	clearBtn?.addEventListener("click", resetAllFilters);
+	emptyResetBtn?.addEventListener("click", resetAllFilters);
 
 	items.forEach((item) => {
 		item.addEventListener("click", () => {
@@ -273,6 +365,6 @@ import { CATEGORIES, MAKERS, getCategory } from "../data/makers";
 	) => {
 		mapCat = e.detail.category;
 		mapTown = e.detail.town;
-		filterSidebar();
+		filterSidebar(true);
 	}) as EventListener);
 </script>
